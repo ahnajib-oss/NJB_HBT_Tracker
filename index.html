@@ -283,6 +283,25 @@
     .nav-tab > svg { transition: color 0.2s ease, transform 0.2s ease; }
     .nav-tab.active-tab > svg { color: #ffffff; }
 
+    /* ---- Daily Journal: auto-expanding textarea & scale controls ---- */
+    .daily-journal-input {
+      min-height: 88px;
+      line-height: 1.6;
+      overflow-y: hidden;
+      resize: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .journal-scale-btn {
+      min-height: 44px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .journal-scale-btn:active { transform: scale(0.98); }
+    .journal-scale-btn:focus-visible {
+      outline: none;
+      border-color: #0052ff;
+      box-shadow: 0 0 0 2px rgba(0, 82, 255, 0.2);
+    }
+
     /* ---- Awan, riak lingkaran, dan awan tunggal di halaman login ---- */
     .login-rings { position: absolute; left: 50%; top: 50%; width: max(190vw, 1500px); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); }
     .login-rings-svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -690,194 +709,282 @@
     </section>
 
     <!-- ==================== TAB: DAILY JOURNAL ==================== -->
-    <section id="tab-review" class="tab-panel hidden space-y-5 sm:space-y-6 animate-fade-in">
-      <!-- Header Gelap Daily Journal + Pemilih Tanggal -->
-      <div class="cu-dark-panel rounded-3xl p-5 sm:p-7 text-white shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <p class="text-xs font-semibold uppercase text-[#a8acb3]">Morning Intention · Evening Reflection</p>
-            <h2 class="text-xl sm:text-2xl font-bold mt-1">Daily Journal</h2>
-            <p class="text-sm text-slate-300 mt-1 max-w-2xl">Tetapkan fokus di pagi hari dan refleksikan pembelajaran di malam hari.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btnJournalPrevDay" aria-label="Hari Sebelumnya" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-            </button>
-            <label for="journalDateInput" class="sr-only">Pilih Tanggal Journal</label>
-            <input type="date" id="journalDateInput" class="h-10 px-3.5 rounded-xl bg-white text-[#0a0b0d] text-sm font-semibold border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#4d80ff]" />
-            <button type="button" id="btnJournalNextDay" aria-label="Hari Berikutnya" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-            <button type="button" id="btnJournalToday" class="h-10 px-3.5 rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white text-xs font-semibold transition">Hari Ini</button>
-          </div>
-        </div>
-        <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-          <span>Tanggal terpilih: <strong id="journalFormattedDate" class="text-white">–</strong></span>
-          <span id="journalSaveStatus" class="text-[#a8acb3]">Tersimpan</span>
-        </div>
-      </div>
+    <section id="tab-review" class="tab-panel hidden animate-fade-in">
+      <div class="max-w-4xl mx-auto space-y-5 sm:space-y-6">
 
-      <!-- Ringkasan Cepat Hari Ini -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-          <p class="text-xs text-slate-500">Mood & Energi</p>
-          <p id="journalSummaryMood" class="text-xl font-extrabold text-[#0052ff] mt-1">– / –</p>
-          <p class="text-xs text-slate-500 mt-1">Skala 1–5 pada tanggal ini</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-          <p class="text-xs text-slate-500">Progres Habit Tanggal Ini</p>
-          <p id="journalSummaryHabits" class="text-xl font-extrabold text-slate-900 mt-1">0 / 0</p>
-          <p id="journalSummaryHabitsDetail" class="text-xs text-slate-500 mt-1">Sinkron dengan Habit Tracker</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-          <p class="text-xs text-slate-500">Total Hari Tercatat</p>
-          <p id="journalSummaryCount" class="text-xl font-extrabold text-slate-900 mt-1">0 Hari</p>
-          <p class="text-xs text-slate-500 mt-1">Tersimpan otomatis di perangkat & cloud</p>
-        </div>
-      </div>
+        <!-- A. Page Header (Ringan & Terarah) -->
+        <header class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0a0b0d] tracking-tight">Daily Journal</h2>
+                <span id="journalCompletionBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e6f7f0] text-[#037d49] border border-[#c8eedd]">Journal completed</span>
+              </div>
+              <p class="text-sm text-[#5b616e] mt-1">Build a consistent daily reflection habit with a lightweight morning & evening check-in.</p>
+            </div>
 
-      <!-- Formulir Daily Journal -->
-      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-7">
-        <!-- BAGIAN 1: MORNING -->
-        <div class="space-y-5">
-          <div class="flex items-center gap-2.5">
-            <span class="badge-pill bg-[#fff8e5] text-[#8f6600]">Morning</span>
-            <h3 class="text-base sm:text-lg font-bold text-[#0a0b0d]">Morning — Set Your Intention</h3>
+            <!-- Date Navigation -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+              <button type="button" id="btnJournalPrevDay" aria-label="Previous day" title="Previous day" class="w-11 h-11 rounded-xl bg-[#f7f7f7] hover:bg-[#eef0f3] border border-[#dee1e6] text-[#0a0b0d] flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <label for="journalDateInput" class="sr-only">Select journal date</label>
+              <input type="date" id="journalDateInput" class="h-11 px-3.5 rounded-xl bg-white text-[#0a0b0d] text-sm font-semibold border border-[#dee1e6] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15" />
+              <button type="button" id="btnJournalNextDay" aria-label="Next day" title="Next day" class="w-11 h-11 rounded-xl bg-[#f7f7f7] hover:bg-[#eef0f3] border border-[#dee1e6] text-[#0a0b0d] flex items-center justify-center disabled:opacity-35 disabled:pointer-events-none transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+              <button type="button" id="btnJournalToday" class="h-11 px-4 rounded-xl bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] text-xs sm:text-sm font-semibold transition">Today</button>
+            </div>
           </div>
 
-          <!-- 01. How do I feel today? -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-4">
-            <h4 class="text-sm font-bold text-[#0a0b0d]">01. How do I feel today?</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <span class="block text-xs font-semibold text-slate-600 mb-1.5">Mood (1–5):</span>
-                <div id="journalMoodStars" class="inline-flex items-center gap-1" role="group" aria-label="Rating Mood 1 sampai 5">
-                  <button type="button" data-rating-field="mood" data-rating-value="1" aria-label="Mood 1 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="mood" data-rating-value="2" aria-label="Mood 2 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="mood" data-rating-value="3" aria-label="Mood 3 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="mood" data-rating-value="4" aria-label="Mood 4 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="mood" data-rating-value="5" aria-label="Mood 5 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
+          <!-- Selected-Date Indicator & Mode Switch -->
+          <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm text-[#5b616e]">
+              <span class="inline-flex items-center gap-1.5 font-semibold text-[#0a0b0d]">
+                <svg class="w-4 h-4 text-[#0052ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <span id="journalFormattedDate">–</span>
+              </span>
+              <span id="journalTodayTag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef3ff] text-[#0052ff]">Today</span>
+            </div>
+
+            <!-- Mode 1: Quick Journal (default) vs Mode 2: Deep Reflection -->
+            <div class="inline-flex items-center bg-[#f7f7f7] p-1 rounded-xl border border-[#dee1e6] self-start sm:self-auto" role="group" aria-label="Journaling mode">
+              <button type="button" id="btnJournalModeQuick" aria-pressed="true" class="px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-lg bg-white text-[#0052ff] transition">Quick Journal</button>
+              <button type="button" id="btnJournalModeDeep" aria-pressed="false" class="px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d] transition">Deep Reflection</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- B. Daily Summary (Compact & Scannable) -->
+        <div class="bg-white rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-slate-200/80 grid grid-cols-3 divide-x divide-slate-100 gap-2 sm:gap-4" aria-label="Daily condition summary">
+          <div class="pr-2 sm:pr-4">
+            <p class="text-[11px] sm:text-xs font-medium text-[#7c828a]">Mood</p>
+            <p id="journalSummaryMood" class="text-sm sm:text-base font-semibold text-[#0a0b0d] mt-0.5 truncate">Not set</p>
+          </div>
+          <div class="px-2 sm:px-4">
+            <p class="text-[11px] sm:text-xs font-medium text-[#7c828a]">Energy</p>
+            <p id="journalSummaryEnergy" class="text-sm sm:text-base font-semibold text-[#0a0b0d] mt-0.5 truncate">Not set</p>
+          </div>
+          <div class="pl-2 sm:pl-4">
+            <p class="text-[11px] sm:text-xs font-medium text-[#7c828a]">Habits</p>
+            <p id="journalSummaryHabits" class="text-sm sm:text-base font-semibold text-[#0052ff] mt-0.5 cb-num">0 / 0</p>
+            <p id="journalSummaryHabitsDetail" class="text-[11px] text-[#7c828a] hidden sm:block">0% completed</p>
+          </div>
+        </div>
+
+        <!-- Main Journal Form -->
+        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200/80 space-y-8">
+          <!-- Top Status & Progress Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="journalProgressText" class="text-xs font-semibold text-[#5b616e]">0 of 4 prompts answered</span>
+              <span class="text-slate-300" aria-hidden="true">•</span>
+              <span id="journalHistoryCountBadge" class="text-xs text-[#7c828a]">0 days recorded</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="journalSaveDot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0" aria-hidden="true"></span>
+              <span id="journalSaveStatus" class="font-medium text-[#5b616e]" role="status" aria-live="polite">Ready to write</span>
+            </div>
+          </div>
+
+          <!-- C. Morning Intention -->
+          <section aria-labelledby="morningHeading" class="space-y-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="badge-pill bg-[#fff8e5] text-[#8f6600]">Morning</span>
+                <h3 id="morningHeading" class="text-base sm:text-lg font-bold text-[#0a0b0d]">Morning Intention</h3>
+              </div>
+              <p class="text-sm text-[#5b616e] mt-1">Set your direction and focus for today.</p>
+            </div>
+
+            <!-- Primary Question 1: Mood, Energy & Feelings -->
+            <div class="space-y-4">
+              <h4 class="text-sm sm:text-base font-semibold text-[#0a0b0d]">1. How are you feeling today?</h4>
+
+              <!-- Mood Scale (1-5) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="moodScaleLabel" class="text-xs font-semibold text-[#5b616e]">Mood (1–5)</span>
+                  <span id="moodSelectedLabel" class="text-xs font-medium text-[#0052ff]">Select mood</span>
+                </div>
+                <div id="journalMoodScale" role="radiogroup" aria-labelledby="moodScaleLabel" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="1" aria-label="1 Very bad - Very low mood" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-lg leading-none" aria-hidden="true">😞</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Very bad</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="2" aria-label="2 Bad - Low mood" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-lg leading-none" aria-hidden="true">😕</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Bad</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="3" aria-label="3 Okay - Neutral mood" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-lg leading-none" aria-hidden="true">😐</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Okay</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="4" aria-label="4 Good - Positive mood" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-lg leading-none" aria-hidden="true">🙂</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Good</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="5" aria-label="5 Great - Very positive mood" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-lg leading-none" aria-hidden="true">😄</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Great</span>
+                  </button>
                 </div>
               </div>
-              <div>
-                <span class="block text-xs font-semibold text-slate-600 mb-1.5">Energi (1–5):</span>
-                <div id="journalEnergyStars" class="inline-flex items-center gap-1" role="group" aria-label="Rating Energi 1 sampai 5">
-                  <button type="button" data-rating-field="energy" data-rating-value="1" aria-label="Energi 1 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="energy" data-rating-value="2" aria-label="Energi 2 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="energy" data-rating-value="3" aria-label="Energi 3 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="energy" data-rating-value="4" aria-label="Energi 4 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
-                  <button type="button" data-rating-field="energy" data-rating-value="5" aria-label="Energi 5 dari 5" class="journal-star-btn text-2xl leading-none px-1 py-0.5 text-slate-300 hover:scale-110 transition">☆</button>
+
+              <!-- Energy Scale (1-5) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="energyScaleLabel" class="text-xs font-semibold text-[#5b616e]">Energy (1–5)</span>
+                  <span id="energySelectedLabel" class="text-xs font-medium text-[#0052ff]">Select energy</span>
+                </div>
+                <div id="journalEnergyScale" role="radiogroup" aria-labelledby="energyScaleLabel" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="1" aria-label="1 Very low energy" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-sm font-semibold cb-num leading-none">1</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Very low</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="2" aria-label="2 Low energy" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-sm font-semibold cb-num leading-none">2</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Low</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="3" aria-label="3 Moderate energy" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-sm font-semibold cb-num leading-none">3</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Moderate</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="4" aria-label="4 High energy" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-sm font-semibold cb-num leading-none">4</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">High</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="5" aria-label="5 Very high energy" class="journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300">
+                    <span class="text-sm font-semibold cb-num leading-none">5</span>
+                    <span class="text-[11px] font-medium mt-1 leading-tight">Very high</span>
+                  </button>
                 </div>
               </div>
-            </div>
-            <label class="block">
-              <span class="text-xs font-semibold text-slate-600">Perasaan saya saat ini:</span>
-              <textarea data-journal-field="feelings" rows="3" placeholder="Ceritakan apa yang sedang Anda rasakan pagi ini..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-            </label>
-          </div>
 
-          <!-- 02. What matters most today? -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
-            <h4 class="text-sm font-bold text-[#0a0b0d]">02. What matters most today?</h4>
-            <label class="block">
-              <span class="text-xs font-semibold text-slate-600">Satu hal terpenting yang ingin saya selesaikan:</span>
-              <textarea data-journal-field="mattersMost" rows="3" placeholder="Tentukan satu prioritas utama hari ini..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-            </label>
-          </div>
-
-          <!-- 03. What's holding me back? -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
-            <h4 class="text-sm font-bold text-[#0a0b0d]">03. What's holding me back?</h4>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Apa yang membuat saya khawatir, takut, atau enggan memulai?</span>
-                <textarea data-journal-field="holdingBack" rows="3" placeholder="Tuliskan hambatan atau keraguan yang muncul..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-              </label>
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Langkah kecil yang bisa saya lakukan:</span>
-                <textarea data-journal-field="smallStep" rows="3" placeholder="Mulai dari aksi 2–5 menit yang paling mudah..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <label class="block pt-1">
+                <span class="text-xs font-medium text-[#5b616e]">Current thoughts or feelings (optional)</span>
+                <textarea data-journal-field="feelings" aria-label="How are you feeling today?" rows="3" placeholder="Briefly describe what is on your mind this morning..." class="daily-journal-input mt-1.5 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
               </label>
             </div>
+
+            <!-- Primary Question 2: What matters most today? -->
+            <div class="space-y-1.5">
+              <label class="block">
+                <span class="text-sm sm:text-base font-semibold text-[#0a0b0d]">2. What matters most today?</span>
+                <span class="block text-xs text-[#7c828a] mt-0.5">The single most important outcome you want to finish today.</span>
+                <textarea data-journal-field="mattersMost" aria-label="What matters most today?" rows="3" placeholder="Write down the one thing you want to prioritize today..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              </label>
+            </div>
+
+            <!-- Expandable Deep Reflection (Morning) -->
+            <div>
+              <button type="button" id="btnToggleMorningDeep" aria-expanded="false" aria-controls="morningDeepPanel" class="inline-flex items-center gap-2 text-xs font-semibold text-[#0052ff] hover:text-[#003ecc] py-2 min-h-[40px] transition">
+                <svg class="w-4 h-4 transition-transform duration-200" data-chevron="morning" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                <span id="morningDeepToggleLabel">Explore more morning questions</span>
+                <span id="morningDeepFilledBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef3ff] text-[#0052ff]"></span>
+              </button>
+
+              <div id="morningDeepPanel" class="hidden mt-3 pt-4 border-t border-slate-100 space-y-5">
+                <label class="block">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">3. What's holding me back?</span>
+                  <span class="block text-xs text-[#7c828a] mt-0.5">What makes you worried, hesitant, or reluctant to start?</span>
+                  <textarea data-journal-field="holdingBack" aria-label="What's holding me back?" rows="3" placeholder="Describe any concern, distraction, or obstacle..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+                </label>
+
+                <label class="block">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">4. What's one small action I can take?</span>
+                  <span class="block text-xs text-[#7c828a] mt-0.5">A tiny 2–5 minute step to build momentum.</span>
+                  <textarea data-journal-field="smallStep" aria-label="What's one small action I can take?" rows="3" placeholder="Start with the easiest 2–5 minute action..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <hr class="border-slate-200" />
+
+          <!-- D. Evening Reflection -->
+          <section aria-labelledby="eveningHeading" class="space-y-6">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="badge-pill bg-[#eef3ff] text-[#0052ff]">Evening</span>
+                <h3 id="eveningHeading" class="text-base sm:text-lg font-bold text-[#0a0b0d]">Evening Reflection</h3>
+              </div>
+              <p class="text-sm text-[#5b616e] mt-1">Reflect on your day, recognize progress, and identify opportunities to grow.</p>
+            </div>
+
+            <!-- Primary Question 1: What went well today? -->
+            <div class="space-y-1.5">
+              <label class="block">
+                <span class="text-sm sm:text-base font-semibold text-[#0a0b0d]">1. What went well today?</span>
+                <span class="block text-xs text-[#7c828a] mt-0.5">Wins, progress, or moments that felt meaningful.</span>
+                <textarea data-journal-field="wentWell" aria-label="What went well today?" rows="3" placeholder="Take a moment to recognize even the smallest progress..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              </label>
+            </div>
+
+            <!-- Primary Question 2: What's my next small step? -->
+            <div class="space-y-1.5">
+              <label class="block">
+                <span class="text-sm sm:text-base font-semibold text-[#0a0b0d]">2. What's my next small step?</span>
+                <span class="block text-xs text-[#7c828a] mt-0.5">One realistic step you want to carry into tomorrow.</span>
+                <textarea data-journal-field="nextStep" aria-label="What's my next small step?" rows="3" placeholder="Write one realistic action you can take tomorrow..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              </label>
+            </div>
+
+            <!-- Expandable Deep Reflection (Evening) -->
+            <div>
+              <button type="button" id="btnToggleEveningDeep" aria-expanded="false" aria-controls="eveningDeepPanel" class="inline-flex items-center gap-2 text-xs font-semibold text-[#0052ff] hover:text-[#003ecc] py-2 min-h-[40px] transition">
+                <svg class="w-4 h-4 transition-transform duration-200" data-chevron="evening" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                <span id="eveningDeepToggleLabel">Explore more evening questions</span>
+                <span id="eveningDeepFilledBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef3ff] text-[#0052ff]"></span>
+              </button>
+
+              <div id="eveningDeepPanel" class="hidden mt-3 pt-4 border-t border-slate-100 space-y-5">
+                <label class="block">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">3. What could I improve?</span>
+                  <span class="block text-xs text-[#7c828a] mt-0.5">What didn't go as planned and how you can adjust next time.</span>
+                  <textarea data-journal-field="improve" aria-label="What could I improve?" rows="3" placeholder="Reflect kindly without self-judgment..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+                </label>
+
+                <label class="block">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">4. What did I learn today?</span>
+                  <span class="block text-xs text-[#7c828a] mt-0.5">Any new insight about yourself, your work, or life.</span>
+                  <textarea data-journal-field="learned" aria-label="What did I learn today?" rows="3" placeholder="Capture a key lesson or realization..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+                </label>
+
+                <label class="block">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">5. What am I grateful for?</span>
+                  <span class="block text-xs text-[#7c828a] mt-0.5">One thing you appreciate from today.</span>
+                  <textarea data-journal-field="grateful" aria-label="What am I grateful for?" rows="3" placeholder="Something simple that made today worthwhile..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white px-4 py-3 text-base sm:text-[15px] text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- E. Journal Save Action -->
+          <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-0.5">
+              <p id="journalSubmitStatus" class="text-xs sm:text-sm font-medium text-[#5b616e]">Write a quick reflection and save when ready.</p>
+              <p id="journalLastSavedMeta" class="text-xs text-[#7c828a]"></p>
+            </div>
+            <button type="button" id="btnSubmitJournal" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold bg-[#0052ff] hover:bg-[#003ecc] text-white transition w-full sm:w-auto shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span id="btnSubmitJournalLabel">Save Journal</span>
+            </button>
           </div>
         </div>
 
-        <hr class="border-slate-200" />
-
-        <!-- BAGIAN 2: EVENING -->
-        <div class="space-y-5">
-          <div class="flex items-center gap-2.5">
-            <span class="badge-pill bg-[#eef3ff] text-[#0052ff]">Evening</span>
-            <h3 class="text-base sm:text-lg font-bold text-[#0a0b0d]">Evening — Reflect & Grow</h3>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- 04. What went well today? -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <h4 class="text-sm font-bold text-[#0a0b0d]">04. What went well today?</h4>
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Apa yang berjalan baik atau berhasil saya lakukan hari ini?</span>
-                <textarea data-journal-field="wentWell" rows="3" placeholder="Rayakan progres kecil maupun besar hari ini..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-              </label>
+        <!-- F. Journal History -->
+        <section aria-labelledby="journalHistoryHeading" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 mb-4">
+            <div>
+              <h3 id="journalHistoryHeading" class="text-base font-bold text-[#0a0b0d]">Journal History</h3>
+              <p class="text-xs text-[#7c828a] mt-0.5">Select any past entry to read or continue editing.</p>
             </div>
-
-            <!-- 05. What could I improve? -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <h4 class="text-sm font-bold text-[#0a0b0d]">05. What could I improve?</h4>
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Apa yang kurang baik dan bagaimana saya bisa memperbaikinya?</span>
-                <textarea data-journal-field="improve" rows="3" placeholder="Evaluasi tanpa menghakimi diri sendiri..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-              </label>
-            </div>
-
-            <!-- 06. What did I learn today? -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <h4 class="text-sm font-bold text-[#0a0b0d]">06. What did I learn today?</h4>
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Pelajaran atau hal baru yang saya sadari:</span>
-                <textarea data-journal-field="learned" rows="3" placeholder="Insight tentang diri sendiri, pekerjaan, atau hidup..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-              </label>
-            </div>
-
-            <!-- 07. What am I grateful for? -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-              <h4 class="text-sm font-bold text-[#0a0b0d]">07. What am I grateful for?</h4>
-              <label class="block">
-                <span class="text-xs font-semibold text-slate-600">Satu hal yang saya syukuri hari ini:</span>
-                <textarea data-journal-field="grateful" rows="3" placeholder="Hal sederhana yang membuat hari ini berarti..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-              </label>
-            </div>
+            <span id="journalHistoryCount" class="text-xs font-medium text-[#7c828a]"></span>
           </div>
+          <div id="journalHistoryList" class="space-y-2.5"></div>
+        </section>
 
-          <!-- 08. What's my next small step? -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
-            <h4 class="text-sm font-bold text-[#0a0b0d]">08. What's my next small step?</h4>
-            <label class="block">
-              <span class="text-xs font-semibold text-slate-600">Satu langkah kecil untuk hari esok:</span>
-              <textarea data-journal-field="nextStep" rows="2" placeholder="Langkah realistis yang akan saya bawa ke esok hari..." class="daily-journal-input mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
-            </label>
-          </div>
-        </div>
-
-        <!-- Bar Aksi Simpan -->
-        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p id="journalSubmitStatus" class="text-xs text-slate-500">Isi bagian pagi atau malam lalu tekan Simpan Journal.</p>
-          <button type="button" id="btnSubmitJournal" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold bg-[#0052ff] hover:bg-[#003ecc] text-white shadow-sm transition w-full sm:w-auto shrink-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#0052ff]">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-            <span id="btnSubmitJournalLabel">Simpan Journal</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Riwayat Daily Journal -->
-      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 mb-4">
-          <div>
-            <h3 class="font-bold text-slate-900">Riwayat Daily Journal</h3>
-            <p class="text-xs text-slate-500 mt-1">Pilih tanggal yang pernah diisi untuk membaca atau melanjutkan catatan Anda.</p>
-          </div>
-          <span id="journalHistoryCount" class="text-xs text-slate-500"></span>
-        </div>
-        <div id="journalHistoryList" class="space-y-2"></div>
       </div>
     </section>
 
@@ -3151,6 +3258,31 @@
 
     let selectedJournalDate = null;
     let journalSaveTimer = null;
+    let journalSyncState = 'idle'; // 'idle' | 'saving' | 'syncing' | 'synced' | 'offline' | 'error'
+
+    const STORAGE_KEY_JOURNAL_MODE = 'habit_tracker_journal_mode_v1';
+    const STORAGE_KEY_JOURNAL_MORNING_DEEP = 'habit_tracker_journal_morning_deep_v1';
+    const STORAGE_KEY_JOURNAL_EVENING_DEEP = 'habit_tracker_journal_evening_deep_v1';
+
+    let journalMode = safeStorageGet(STORAGE_KEY_JOURNAL_MODE) === 'deep' ? 'deep' : 'quick';
+    let morningDeepOpen = safeStorageGet(STORAGE_KEY_JOURNAL_MORNING_DEEP) === 'true' || journalMode === 'deep';
+    let eveningDeepOpen = safeStorageGet(STORAGE_KEY_JOURNAL_EVENING_DEEP) === 'true' || journalMode === 'deep';
+
+    const MOOD_SCALE_LABELS = {
+      1: { emoji: '😞', short: 'Very bad', desc: 'Very low mood' },
+      2: { emoji: '😕', short: 'Bad', desc: 'Low mood' },
+      3: { emoji: '😐', short: 'Okay', desc: 'Neutral mood' },
+      4: { emoji: '🙂', short: 'Good', desc: 'Positive mood' },
+      5: { emoji: '😄', short: 'Great', desc: 'Very positive mood' }
+    };
+
+    const ENERGY_SCALE_LABELS = {
+      1: { short: 'Very low' },
+      2: { short: 'Low' },
+      3: { short: 'Moderate' },
+      4: { short: 'High' },
+      5: { short: 'Very high' }
+    };
 
     function dateKeyLocal(date) {
       const y = date.getFullYear();
@@ -3161,14 +3293,12 @@
 
     const JOURNAL_TEXT_FIELDS = ['feelings', 'mattersMost', 'holdingBack', 'smallStep', 'wentWell', 'improve', 'learned', 'grateful', 'nextStep'];
 
+    function getTodayDateKey() {
+      return dateKeyLocal(new Date());
+    }
+
     function getDefaultJournalDateKey() {
-      const now = new Date();
-      const todayKey = dateKeyLocal(now);
-      const firstKey = `${MONTHS_CONFIG[0].id}-01`;
-      const lastCfg = MONTHS_CONFIG[MONTHS_CONFIG.length - 1];
-      const lastKey = `${lastCfg.id}-${String(lastCfg.days).padStart(2, '0')}`;
-      if (todayKey >= firstKey && todayKey <= lastKey) return todayKey;
-      return `${state.selectedMonth}-01`;
+      return getTodayDateKey();
     }
 
     function formatJournalDateFull(dateKey) {
@@ -3201,50 +3331,173 @@
       }
     }
 
-    function updateJournalStarsUI(field, value) {
-      const containerId = field === 'mood' ? 'journalMoodStars' : 'journalEnergyStars';
-      const container = document.getElementById(containerId);
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(88, el.scrollHeight)}px`;
+    }
+
+    function updateJournalScaleUI(field, value) {
+      const isMood = field === 'mood';
+      const container = document.getElementById(isMood ? 'journalMoodScale' : 'journalEnergyScale');
+      const labelEl = document.getElementById(isMood ? 'moodSelectedLabel' : 'energySelectedLabel');
       if (!container) return;
+
       const numVal = Number(value) || 0;
-      container.querySelectorAll('.journal-star-btn').forEach(btn => {
+      container.querySelectorAll('[data-rating-field]').forEach(btn => {
         const v = Number(btn.dataset.ratingValue);
-        const active = v <= numVal;
-        btn.textContent = active ? '★' : '☆';
-        btn.className = `journal-star-btn text-2xl leading-none px-1 py-0.5 transition hover:scale-110 ${active ? 'text-[#f4b000]' : 'text-slate-300'}`;
-        btn.setAttribute('aria-pressed', String(active));
+        const active = v === numVal;
+        btn.setAttribute('aria-checked', String(active));
+        if (active) {
+          btn.className = 'journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#0052ff] bg-[#eef3ff] text-[#0052ff] font-semibold';
+        } else {
+          btn.className = 'journal-scale-btn flex flex-col items-center justify-center px-1.5 py-2 rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300';
+        }
       });
+
+      if (labelEl) {
+        if (numVal > 0) {
+          const info = isMood ? MOOD_SCALE_LABELS[numVal] : ENERGY_SCALE_LABELS[numVal];
+          labelEl.textContent = info ? `${numVal}/5 · ${info.short}` : `${numVal}/5`;
+        } else {
+          labelEl.textContent = isMood ? 'Select mood' : 'Select energy';
+        }
+      }
+    }
+
+    function updateJournalModeAndDisclosureUI(entry) {
+      const btnQuick = document.getElementById('btnJournalModeQuick');
+      const btnDeep = document.getElementById('btnJournalModeDeep');
+      if (btnQuick && btnDeep) {
+        const isDeep = journalMode === 'deep';
+        btnQuick.setAttribute('aria-pressed', String(!isDeep));
+        btnDeep.setAttribute('aria-pressed', String(isDeep));
+        btnQuick.className = !isDeep
+          ? 'px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-lg bg-white text-[#0052ff] transition'
+          : 'px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d] transition';
+        btnDeep.className = isDeep
+          ? 'px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-lg bg-white text-[#0052ff] transition'
+          : 'px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d] transition';
+      }
+
+      const morningPanel = document.getElementById('morningDeepPanel');
+      const btnMorning = document.getElementById('btnToggleMorningDeep');
+      const morningLabel = document.getElementById('morningDeepToggleLabel');
+      const morningChevron = document.querySelector('[data-chevron="morning"]');
+      const morningBadge = document.getElementById('morningDeepFilledBadge');
+
+      if (morningPanel && btnMorning) {
+        morningPanel.classList.toggle('hidden', !morningDeepOpen);
+        btnMorning.setAttribute('aria-expanded', String(morningDeepOpen));
+        if (morningLabel) morningLabel.textContent = morningDeepOpen ? 'Hide extra morning questions' : 'Explore more morning questions';
+        if (morningChevron) morningChevron.style.transform = morningDeepOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        const morningExtraCount = ['holdingBack', 'smallStep'].filter(f => String(entry?.[f] || '').trim()).length;
+        if (morningBadge) {
+          morningBadge.classList.toggle('hidden', morningDeepOpen || morningExtraCount === 0);
+          morningBadge.textContent = `${morningExtraCount} answered`;
+        }
+      }
+
+      const eveningPanel = document.getElementById('eveningDeepPanel');
+      const btnEvening = document.getElementById('btnToggleEveningDeep');
+      const eveningLabel = document.getElementById('eveningDeepToggleLabel');
+      const eveningChevron = document.querySelector('[data-chevron="evening"]');
+      const eveningBadge = document.getElementById('eveningDeepFilledBadge');
+
+      if (eveningPanel && btnEvening) {
+        eveningPanel.classList.toggle('hidden', !eveningDeepOpen);
+        btnEvening.setAttribute('aria-expanded', String(eveningDeepOpen));
+        if (eveningLabel) eveningLabel.textContent = eveningDeepOpen ? 'Hide extra evening questions' : 'Explore more evening questions';
+        if (eveningChevron) eveningChevron.style.transform = eveningDeepOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        const eveningExtraCount = ['improve', 'learned', 'grateful'].filter(f => String(entry?.[f] || '').trim()).length;
+        if (eveningBadge) {
+          eveningBadge.classList.toggle('hidden', eveningDeepOpen || eveningExtraCount === 0);
+          eveningBadge.textContent = `${eveningExtraCount} answered`;
+        }
+      }
+    }
+
+    function updateJournalProgressUI(entry) {
+      const progressEl = document.getElementById('journalProgressText');
+      if (!progressEl) return;
+
+      const feelAnswered = Number(entry?.mood) > 0 || Number(entry?.energy) > 0 || Boolean(String(entry?.feelings || '').trim());
+      const mattersAnswered = Boolean(String(entry?.mattersMost || '').trim());
+      const wentWellAnswered = Boolean(String(entry?.wentWell || '').trim());
+      const nextStepAnswered = Boolean(String(entry?.nextStep || '').trim());
+
+      if (journalMode === 'deep' || (morningDeepOpen && eveningDeepOpen)) {
+        const extraAnswered = ['holdingBack', 'smallStep', 'improve', 'learned', 'grateful']
+          .filter(f => Boolean(String(entry?.[f] || '').trim())).length;
+        const totalAnswered = (feelAnswered ? 1 : 0) + (mattersAnswered ? 1 : 0) + (wentWellAnswered ? 1 : 0) + (nextStepAnswered ? 1 : 0) + extraAnswered;
+        progressEl.textContent = `${totalAnswered} of 9 prompts answered`;
+      } else {
+        const essentialAnswered = [feelAnswered, mattersAnswered, wentWellAnswered, nextStepAnswered].filter(Boolean).length;
+        progressEl.textContent = `${essentialAnswered} of 4 essential prompts answered`;
+      }
     }
 
     function updateJournalSubmitUI() {
       const saveEl = document.getElementById('journalSaveStatus');
+      const saveDot = document.getElementById('journalSaveDot');
       const statusEl = document.getElementById('journalSubmitStatus');
+      const metaEl = document.getElementById('journalLastSavedMeta');
+      const badgeEl = document.getElementById('journalCompletionBadge');
       const btn = document.getElementById('btnSubmitJournal');
       const label = document.getElementById('btnSubmitJournalLabel');
       if (!saveEl || !statusEl || !btn || !label) return;
 
       const entry = (state.dailyJournals && state.dailyJournals[selectedJournalDate]) || {};
       const status = getJournalStatus(entry);
-      const when = entry._submittedAt ? formatJournalSubmitTime(entry._submittedAt) : '';
+      const submittedWhen = entry._submittedAt ? formatJournalSubmitTime(entry._submittedAt) : '';
+      const editedWhen = entry._editedAt ? formatJournalSubmitTime(entry._editedAt) : '';
+      const isOffline = !navigator.onLine || !isCloudConnected;
+
+      if (badgeEl) badgeEl.classList.toggle('hidden', status !== 'submitted');
+
+      if (journalSyncState === 'saving') {
+        saveEl.textContent = 'Saving changes...';
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-[#f4b000] animate-pulse shrink-0';
+      } else if (journalSyncState === 'syncing') {
+        saveEl.textContent = 'Syncing to cloud...';
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-[#0052ff] animate-ping shrink-0';
+      } else if (isOffline && (status === 'draft' || status === 'modified' || status === 'submitted')) {
+        saveEl.textContent = "You're offline. Changes are saved locally.";
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-[#f4b000] shrink-0';
+      } else if (status === 'submitted') {
+        saveEl.textContent = isCloudConnected ? 'All changes synced' : 'Draft saved automatically';
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-[#05b169] shrink-0';
+      } else if (status === 'draft' || status === 'modified') {
+        saveEl.textContent = journalSyncState === 'synced' && isCloudConnected ? 'All changes synced' : 'Draft saved automatically';
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-[#05b169] shrink-0';
+      } else {
+        saveEl.textContent = 'Ready to write';
+        if (saveDot) saveDot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+      }
+
+      if (metaEl) {
+        if (editedWhen) {
+          metaEl.textContent = `Last saved: ${editedWhen}`;
+        } else {
+          metaEl.textContent = '';
+        }
+      }
 
       if (status === 'submitted') {
-        saveEl.textContent = 'Tersimpan ✓';
-        statusEl.textContent = `Journal tanggal ini sudah disimpan pada ${when}.`;
-        label.textContent = 'Tersimpan ✓';
+        statusEl.textContent = `Journal completed on ${submittedWhen}.`;
+        label.textContent = 'Journal Completed';
         btn.disabled = true;
       } else if (status === 'modified') {
-        saveEl.textContent = 'Ada perubahan';
-        statusEl.textContent = `Disimpan ${when}, lalu ada perubahan baru. Tekan Simpan untuk memperbarui.`;
-        label.textContent = 'Simpan Perubahan';
+        statusEl.textContent = `Completed ${submittedWhen}, with newer draft edits.`;
+        label.textContent = 'Update Completed Journal';
         btn.disabled = false;
       } else if (status === 'draft') {
-        saveEl.textContent = 'Draft tersimpan';
-        statusEl.textContent = 'Draft tersimpan otomatis. Tekan Simpan Journal jika sudah selesai.';
-        label.textContent = 'Simpan Journal';
+        statusEl.textContent = 'Draft saved automatically. Mark as completed when finished.';
+        label.textContent = 'Save Journal';
         btn.disabled = false;
       } else {
-        saveEl.textContent = 'Belum diisi';
-        statusEl.textContent = 'Isi bagian pagi atau malam lalu tekan Simpan Journal.';
-        label.textContent = 'Simpan Journal';
+        statusEl.textContent = 'Answer at least one prompt or select Mood/Energy to save.';
+        label.textContent = 'Save Journal';
         btn.disabled = true;
       }
     }
@@ -3252,27 +3505,53 @@
     function renderDailyJournal() {
       const dateInput = document.getElementById('journalDateInput');
       if (!dateInput) return;
+      const todayKey = getTodayDateKey();
       if (!selectedJournalDate) {
         selectedJournalDate = getDefaultJournalDateKey();
       }
+      if (selectedJournalDate > todayKey) {
+        selectedJournalDate = todayKey;
+      }
+
+      dateInput.max = todayKey;
       dateInput.value = selectedJournalDate;
+
+      const btnNext = document.getElementById('btnJournalNextDay');
+      if (btnNext) btnNext.disabled = selectedJournalDate >= todayKey;
+
+      const todayTag = document.getElementById('journalTodayTag');
+      if (todayTag) todayTag.classList.toggle('hidden', selectedJournalDate !== todayKey);
 
       const formattedEl = document.getElementById('journalFormattedDate');
       if (formattedEl) formattedEl.textContent = formatJournalDateFull(selectedJournalDate);
 
       const entry = (state.dailyJournals && state.dailyJournals[selectedJournalDate]) || {};
-      updateJournalStarsUI('mood', entry.mood || 0);
-      updateJournalStarsUI('energy', entry.energy || 0);
+      updateJournalScaleUI('mood', entry.mood || 0);
+      updateJournalScaleUI('energy', entry.energy || 0);
+      updateJournalModeAndDisclosureUI(entry);
+      updateJournalProgressUI(entry);
 
       document.querySelectorAll('.daily-journal-input').forEach(el => {
-        el.value = entry[el.dataset.journalField] || '';
+        if (document.activeElement !== el) {
+          el.value = entry[el.dataset.journalField] || '';
+        }
+        autoResizeTextarea(el);
       });
 
       const moodEl = document.getElementById('journalSummaryMood');
       if (moodEl) {
         const m = Number(entry.mood) || 0;
+        moodEl.textContent = m && MOOD_SCALE_LABELS[m]
+          ? `${MOOD_SCALE_LABELS[m].emoji} ${MOOD_SCALE_LABELS[m].short} (${m}/5)`
+          : 'Not set';
+      }
+
+      const energyEl = document.getElementById('journalSummaryEnergy');
+      if (energyEl) {
         const en = Number(entry.energy) || 0;
-        moodEl.textContent = (m || en) ? `${m || '–'}/5 · ${en || '–'}/5` : '– / –';
+        energyEl.textContent = en && ENERGY_SCALE_LABELS[en]
+          ? `${ENERGY_SCALE_LABELS[en].short} (${en}/5)`
+          : 'Not set';
       }
 
       const [yr, mo, dy] = selectedJournalDate.split('-');
@@ -3288,17 +3567,17 @@
       if (habitsEl) habitsEl.textContent = `${doneHabits} / ${totalHabits}`;
       if (habitsDetailEl) {
         const pct = totalHabits ? Math.round((doneHabits / totalHabits) * 100) : 0;
-        habitsDetailEl.textContent = `${pct}% selesai pada tanggal ini`;
+        habitsDetailEl.textContent = `${pct}% completed`;
       }
 
       const savedEntries = Object.entries(state.dailyJournals || {})
         .filter(([, e]) => getJournalStatus(e) !== 'empty')
         .sort(([a], [b]) => b.localeCompare(a));
 
-      const countEl = document.getElementById('journalSummaryCount');
-      if (countEl) countEl.textContent = `${savedEntries.length} Hari`;
+      const countBadgeEl = document.getElementById('journalHistoryCountBadge');
+      if (countBadgeEl) countBadgeEl.textContent = `${savedEntries.length} ${savedEntries.length === 1 ? 'day' : 'days'} recorded`;
       const historyCountEl = document.getElementById('journalHistoryCount');
-      if (historyCountEl) historyCountEl.textContent = `${savedEntries.length} catatan tersimpan`;
+      if (historyCountEl) historyCountEl.textContent = `${savedEntries.length} ${savedEntries.length === 1 ? 'entry' : 'entries'}`;
 
       updateJournalSubmitUI();
 
@@ -3309,29 +3588,48 @@
             const selected = key === selectedJournalDate;
             const st = getJournalStatus(fields);
             const badge = st === 'submitted'
-              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Tersimpan</span>'
-              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Draft</span>';
-            const moodBadge = (fields.mood || fields.energy)
-              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">Mood ${fields.mood || '–'}/5 · Energi ${fields.energy || '–'}/5</span>`
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#e6f7f0] text-[#037d49] border border-[#c8eedd]">Completed</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fff8e5] text-[#8f6600] border border-[#ffe08a]">Draft</span>';
+            const mNum = Number(fields.mood) || 0;
+            const eNum = Number(fields.energy) || 0;
+            const moodBadge = mNum && MOOD_SCALE_LABELS[mNum]
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f7f7f7] text-[#5b616e] border border-[#dee1e6]">${MOOD_SCALE_LABELS[mNum].emoji} Mood ${mNum}/5</span>`
               : '';
-            const excerpt = fields.mattersMost || fields.feelings || fields.wentWell || fields.grateful || fields.learned || 'Catatan Daily Journal tersimpan';
-            return `<button type="button" data-open-journal="${escapeHtml(key)}" class="w-full text-left rounded-xl border ${selected ? 'border-[#0052ff] bg-teal-50/70' : 'border-slate-200 hover:border-[#86a9ff] hover:bg-slate-50'} p-3.5 transition">
-              <span class="flex items-center justify-between gap-3">
-                <span class="flex items-center gap-2 flex-wrap text-sm font-bold text-slate-800">
-                  <span>${escapeHtml(formatJournalDateFull(key))}</span>
+            const energyBadge = eNum
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f7f7f7] text-[#5b616e] border border-[#dee1e6]">Energy ${eNum}/5</span>`
+              : '';
+            const excerpt = fields.mattersMost || fields.wentWell || fields.feelings || fields.nextStep || fields.grateful || fields.learned || 'Daily journal entry saved';
+            return `<button type="button" data-open-journal="${escapeHtml(key)}" class="w-full text-left rounded-xl border ${selected ? 'border-[#0052ff] bg-[#eef3ff]/60' : 'border-[#dee1e6] hover:border-[#86a9ff] hover:bg-[#f7f7f7]'} p-3.5 sm:p-4 transition">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold text-[#0a0b0d]">${escapeHtml(formatJournalDateFull(key))}</span>
                   ${badge}
                   ${moodBadge}
-                </span>
-                <span class="text-[11px] font-semibold text-[#0052ff] shrink-0">${selected ? 'Sedang dibuka' : 'Buka journal →'}</span>
-              </span>
-              <span class="block mt-1.5 text-xs text-slate-600 line-clamp-2">${escapeHtml(String(excerpt).slice(0, 180))}</span>
+                  ${energyBadge}
+                </div>
+                <span class="text-xs font-semibold text-[#0052ff] shrink-0">${selected ? 'Currently open' : 'Open →'}</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm text-[#5b616e] line-clamp-2">${escapeHtml(String(excerpt).slice(0, 180))}</p>
             </button>`;
           }).join('')
-        : '<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center"><p class="text-sm font-semibold text-slate-700">Belum ada Daily Journal tersimpan</p><p class="text-xs text-slate-500 mt-1">Pilih tanggal di atas dan mulai isi refleksi pagi atau malam Anda.</p></div>';
+        : '<div class="rounded-xl border border-dashed border-[#dee1e6] p-6 text-center"><p class="text-sm font-semibold text-[#0a0b0d]">No journal entries yet</p><p class="text-xs text-[#7c828a] mt-1">Start with a quick morning or evening reflection above.</p></div>';
     }
 
     function renderWeeklyReview() {
       renderDailyJournal();
+    }
+
+    function setJournalMode(mode) {
+      journalMode = mode === 'deep' ? 'deep' : 'quick';
+      safeStorageSet(STORAGE_KEY_JOURNAL_MODE, journalMode);
+      morningDeepOpen = journalMode === 'deep';
+      eveningDeepOpen = journalMode === 'deep';
+      safeStorageSet(STORAGE_KEY_JOURNAL_MORNING_DEEP, String(morningDeepOpen));
+      safeStorageSet(STORAGE_KEY_JOURNAL_EVENING_DEEP, String(eveningDeepOpen));
+      const entry = (state.dailyJournals && state.dailyJournals[selectedJournalDate]) || {};
+      updateJournalModeAndDisclosureUI(entry);
+      updateJournalProgressUI(entry);
+      document.querySelectorAll('.daily-journal-input').forEach(autoResizeTextarea);
     }
 
     function saveJournalField(field, value) {
@@ -3340,47 +3638,76 @@
       if (!state.dailyJournals[selectedJournalDate]) state.dailyJournals[selectedJournalDate] = {};
       state.dailyJournals[selectedJournalDate][field] = value;
       state.dailyJournals[selectedJournalDate]._editedAt = Date.now();
-      updateJournalSubmitUI();
+
+      const entry = state.dailyJournals[selectedJournalDate];
       if (field === 'mood' || field === 'energy') {
-        updateJournalStarsUI(field, value);
+        updateJournalScaleUI(field, value);
         const moodEl = document.getElementById('journalSummaryMood');
-        const entry = state.dailyJournals[selectedJournalDate];
         if (moodEl) {
           const m = Number(entry.mood) || 0;
+          moodEl.textContent = m && MOOD_SCALE_LABELS[m]
+            ? `${MOOD_SCALE_LABELS[m].emoji} ${MOOD_SCALE_LABELS[m].short} (${m}/5)`
+            : 'Not set';
+        }
+        const energyEl = document.getElementById('journalSummaryEnergy');
+        if (energyEl) {
           const en = Number(entry.energy) || 0;
-          moodEl.textContent = (m || en) ? `${m || '–'}/5 · ${en || '–'}/5` : '– / –';
+          energyEl.textContent = en && ENERGY_SCALE_LABELS[en]
+            ? `${ENERGY_SCALE_LABELS[en].short} (${en}/5)`
+            : 'Not set';
         }
       }
-      const saveEl = document.getElementById('journalSaveStatus');
-      if (saveEl) saveEl.textContent = 'Menyimpan…';
+
+      updateJournalProgressUI(entry);
+      updateJournalModeAndDisclosureUI(entry);
+      journalSyncState = 'saving';
+      updateJournalSubmitUI();
+
       clearTimeout(journalSaveTimer);
-      journalSaveTimer = setTimeout(() => {
-        persistStateToCloud(true);
+      journalSaveTimer = setTimeout(async () => {
+        if (!navigator.onLine || !isCloudConnected) {
+          saveStateToLocalCache();
+          journalSyncState = 'offline';
+          updateJournalSubmitUI();
+          return;
+        }
+        journalSyncState = 'syncing';
         updateJournalSubmitUI();
-      }, 450);
+        const ok = await persistStateToCloud(true);
+        journalSyncState = ok ? 'synced' : 'offline';
+        updateJournalSubmitUI();
+      }, 500);
     }
 
-    function submitDailyJournal() {
+    async function submitDailyJournal() {
       if (!selectedJournalDate) return;
       const entry = state.dailyJournals && state.dailyJournals[selectedJournalDate];
       if (getJournalStatus(entry) === 'empty') {
-        showToast('Isi minimal satu bagian journal sebelum menyimpan.', 'error');
+        showToast('Answer at least one prompt or select Mood/Energy before saving.', 'error');
         return;
       }
       clearTimeout(journalSaveTimer);
       entry._submittedAt = Date.now();
-      persistStateToCloud(true);
+      journalSyncState = navigator.onLine && isCloudConnected ? 'syncing' : 'offline';
+      updateJournalSubmitUI();
+
+      const ok = await persistStateToCloud(true);
+      journalSyncState = ok ? 'synced' : 'offline';
       renderDailyJournal();
-      showToast(isCloudConnected
-        ? 'Daily Journal tersimpan & tersinkron ✓'
-        : 'Daily Journal tersimpan di perangkat ini ✓');
+      showToast(ok
+        ? 'Journal completed & synced ✓'
+        : "Journal completed — saved locally (offline)");
     }
 
     function shiftJournalDate(deltaDays) {
       if (!selectedJournalDate) selectedJournalDate = getDefaultJournalDateKey();
+      const todayKey = getTodayDateKey();
       const d = new Date(`${selectedJournalDate}T00:00:00`);
       d.setDate(d.getDate() + deltaDays);
-      selectedJournalDate = dateKeyLocal(d);
+      let nextKey = dateKeyLocal(d);
+      if (nextKey > todayKey) nextKey = todayKey;
+      selectedJournalDate = nextKey;
+      journalSyncState = 'idle';
       renderDailyJournal();
     }
 
@@ -3833,34 +4160,95 @@
 
       document.getElementById('journalDateInput').addEventListener('change', (e) => {
         if (!e.target.value) return;
-        selectedJournalDate = e.target.value;
+        const todayKey = getTodayDateKey();
+        if (e.target.value > todayKey) {
+          selectedJournalDate = todayKey;
+          showToast('Future dates are disabled for Daily Journal.', 'info');
+        } else {
+          selectedJournalDate = e.target.value;
+        }
+        journalSyncState = 'idle';
         renderDailyJournal();
       });
       document.getElementById('btnJournalPrevDay').addEventListener('click', () => shiftJournalDate(-1));
       document.getElementById('btnJournalNextDay').addEventListener('click', () => shiftJournalDate(1));
       document.getElementById('btnJournalToday').addEventListener('click', () => {
-        selectedJournalDate = dateKeyLocal(new Date());
+        selectedJournalDate = getTodayDateKey();
+        journalSyncState = 'idle';
         renderDailyJournal();
       });
-      document.querySelectorAll('.journal-star-btn').forEach(btn => {
+
+      document.getElementById('btnJournalModeQuick').addEventListener('click', () => setJournalMode('quick'));
+      document.getElementById('btnJournalModeDeep').addEventListener('click', () => setJournalMode('deep'));
+
+      document.getElementById('btnToggleMorningDeep').addEventListener('click', () => {
+        morningDeepOpen = !morningDeepOpen;
+        safeStorageSet(STORAGE_KEY_JOURNAL_MORNING_DEEP, String(morningDeepOpen));
+        const entry = (state.dailyJournals && state.dailyJournals[selectedJournalDate]) || {};
+        updateJournalModeAndDisclosureUI(entry);
+        updateJournalProgressUI(entry);
+        if (morningDeepOpen) {
+          document.querySelectorAll('#morningDeepPanel .daily-journal-input').forEach(autoResizeTextarea);
+        }
+      });
+
+      document.getElementById('btnToggleEveningDeep').addEventListener('click', () => {
+        eveningDeepOpen = !eveningDeepOpen;
+        safeStorageSet(STORAGE_KEY_JOURNAL_EVENING_DEEP, String(eveningDeepOpen));
+        const entry = (state.dailyJournals && state.dailyJournals[selectedJournalDate]) || {};
+        updateJournalModeAndDisclosureUI(entry);
+        updateJournalProgressUI(entry);
+        if (eveningDeepOpen) {
+          document.querySelectorAll('#eveningDeepPanel .daily-journal-input').forEach(autoResizeTextarea);
+        }
+      });
+
+      document.querySelectorAll('#journalMoodScale [data-rating-field], #journalEnergyScale [data-rating-field]').forEach(btn => {
         btn.addEventListener('click', () => {
           const field = btn.dataset.ratingField;
           const val = Number(btn.dataset.ratingValue) || 0;
           const currentVal = Number(state.dailyJournals?.[selectedJournalDate]?.[field]) || 0;
           saveJournalField(field, currentVal === val ? 0 : val);
         });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const field = btn.dataset.ratingField;
+          const group = Array.from(btn.parentElement.querySelectorAll('[data-rating-field]'));
+          const idx = group.indexOf(btn);
+          const nextIdx = e.key === 'ArrowRight'
+            ? (idx + 1) % group.length
+            : (idx - 1 + group.length) % group.length;
+          const nextBtn = group[nextIdx];
+          if (nextBtn) {
+            nextBtn.focus();
+            saveJournalField(field, Number(nextBtn.dataset.ratingValue) || 0);
+          }
+        });
       });
+
       document.querySelectorAll('.daily-journal-input').forEach(input => {
-        input.addEventListener('input', () => saveJournalField(input.dataset.journalField, input.value));
+        input.addEventListener('input', () => {
+          autoResizeTextarea(input);
+          saveJournalField(input.dataset.journalField, input.value);
+        });
       });
       document.getElementById('btnSubmitJournal').addEventListener('click', submitDailyJournal);
       document.getElementById('journalHistoryList').addEventListener('click', (e) => {
         const button = e.target.closest('[data-open-journal]');
         if (!button) return;
         selectedJournalDate = button.dataset.openJournal;
+        journalSyncState = 'idle';
         renderDailyJournal();
-        const firstField = document.querySelector('[data-journal-field="feelings"]');
+        const firstField = document.querySelector('[data-journal-field="mattersMost"]');
         if (firstField) firstField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      window.addEventListener('online', () => {
+        if (state.activeTab === 'review') updateJournalSubmitUI();
+      });
+      window.addEventListener('offline', () => {
+        if (state.activeTab === 'review') updateJournalSubmitUI();
       });
 
       document.getElementById('monthSelector').addEventListener('change', (e) => {
