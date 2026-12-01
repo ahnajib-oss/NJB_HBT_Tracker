@@ -509,7 +509,7 @@
             </h2>
             <div id="dashQuoteBox" class="dash-quote-box mt-5 max-w-xl"></div>
             <div class="mt-7">
-              <button type="button" onclick="window.switchTab('tracker')" class="px-7 min-h-[48px] text-base font-semibold rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white transition">
+              <button type="button" onclick="window.goToTodayChecklist()" class="px-7 min-h-[48px] text-base font-semibold rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white transition">
                 Checklist Harian
               </button>
             </div>
@@ -1071,9 +1071,12 @@
       <div id="trackerCardsView" class="space-y-4">
         <!-- Strip Navigasi Tanggal Horizontal -->
         <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between mb-2.5 px-1">
+          <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Tanggal</span>
-            <span class="text-[11px] text-slate-400">Geser tanggal atau swipe kartu</span>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-[11px] text-slate-400">Geser tanggal atau swipe kartu</span>
+              <button type="button" id="btnTrackerToday" onclick="window.goToTodayChecklist()" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] transition">Hari Ini</button>
+            </div>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="btnPrevDay" aria-label="Tanggal Sebelumnya" class="w-10 h-16 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 disabled:opacity-35 disabled:pointer-events-none text-slate-700 flex items-center justify-center shrink-0 transition">
@@ -1670,13 +1673,29 @@
 
     const isMobileViewport = () => window.innerWidth < 768;
 
+    function getTodayPeriodAndDay() {
+      const now = new Date();
+      const monthId = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const cfg = MONTHS_CONFIG.find(m => m.id === monthId);
+      if (cfg) {
+        return { monthId: cfg.id, day: Math.min(cfg.days, Math.max(1, now.getDate())), isInRange: true };
+      }
+      return { monthId: MONTHS_CONFIG[0].id, day: 1, isInRange: false };
+    }
+
+    const todayInitial = getTodayPeriodAndDay();
     let syncRoomCode = sanitizeSyncCode(safeStorageGet(STORAGE_KEY_SYNC_CODE) || DEFAULT_SYNC_CODE);
     const savedMonth = safeStorageGet(STORAGE_KEY_SELECTED_MONTH);
-    const initialMonth = (savedMonth && MONTHS_CONFIG.some(m => m.id === savedMonth)) ? savedMonth : '2026-12';
+    const initialMonth = (savedMonth && MONTHS_CONFIG.some(m => m.id === savedMonth))
+      ? savedMonth
+      : todayInitial.monthId;
+    const initialDay = (todayInitial.isInRange && initialMonth === todayInitial.monthId)
+      ? todayInitial.day
+      : 1;
 
     let state = {
       selectedMonth: initialMonth,
-      selectedDay: 1,
+      selectedDay: initialDay,
       trackerViewMode: isMobileViewport() ? 'cards' : 'matrix',
       activeTab: 'dashboard',
       categoryFilter: 'ALL',
@@ -3752,12 +3771,32 @@
       }
     };
 
+    window.goToTodayChecklist = function() {
+      const today = getTodayPeriodAndDay();
+      if (today.isInRange) {
+        state.selectedMonth = today.monthId;
+        safeStorageSet(STORAGE_KEY_SELECTED_MONTH, today.monthId);
+        state.selectedDay = today.day;
+      }
+      shouldCenterDayPill = true;
+      populateSelectors();
+      renderDashboard();
+      if (state.activeTab === 'tracker') {
+        renderTracker();
+      } else {
+        window.switchTab('tracker');
+      }
+    };
+
     window.selectMonthPeriod = function(monthId) {
       state.selectedMonth = monthId;
       safeStorageSet(STORAGE_KEY_SELECTED_MONTH, monthId);
 
+      const today = getTodayPeriodAndDay();
       const mCfg = getMonthConfig(monthId);
-      if (state.selectedDay > mCfg.days) {
+      if (today.isInRange && monthId === today.monthId) {
+        state.selectedDay = today.day;
+      } else if (state.selectedDay > mCfg.days) {
         state.selectedDay = mCfg.days;
       }
       shouldCenterDayPill = true;
