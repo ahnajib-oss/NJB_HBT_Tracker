@@ -307,6 +307,21 @@
       .journal-scale-btn, .journal-seg-btn, .daily-journal-input { transition: none; }
     }
 
+    /* ---- Mobile floating navigation (line icon = default, filled icon = active) ---- */
+    .mobile-float-nav {
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid rgba(222, 225, 230, 0.9);
+      box-shadow: 0 8px 28px rgba(10, 11, 13, 0.12);
+    }
+    .mobile-nav-tab .icon-fill { display: none; }
+    .mobile-nav-tab.is-active .icon-fill { display: block; }
+    .mobile-nav-tab.is-active .icon-line { display: none; }
+    .mobile-nav-tab:active .icon-line, .mobile-nav-tab:active .icon-fill { transform: scale(0.9); }
+    .mobile-nav-tab svg { transition: transform 0.12s ease; }
+    .mobile-nav-tab:focus-visible, #btnMobileQuickAdd:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(0, 82, 255, 0.35); }
+
     /* ---- Awan, riak lingkaran, dan awan tunggal di halaman login ---- */
     .login-rings { position: absolute; left: 50%; top: 50%; width: max(190vw, 1500px); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); }
     .login-rings-svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -497,7 +512,7 @@
   </div>
 
   <!-- ==================== KONTEN UTAMA ==================== -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 md:pt-0 pb-24 md:pb-8 space-y-5 sm:space-y-6">
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 md:pt-0 pb-32 md:pb-8 space-y-5 sm:space-y-6">
 
     <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <section id="tab-dashboard" class="tab-panel space-y-5 sm:space-y-6 animate-fade-in">
@@ -719,32 +734,36 @@
     <section id="tab-review" class="tab-panel hidden animate-fade-in">
       <div class="max-w-3xl mx-auto space-y-5 sm:space-y-6">
 
-        <!-- A. Header: title, date navigation, mode -->
-        <header class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-            <h2 class="text-2xl font-bold text-[#0a0b0d] tracking-tight">Daily Journal</h2>
-
-            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Journal date">
-              <button type="button" id="btnJournalPrevDay" aria-label="Previous day" title="Previous day" class="w-11 h-11 rounded-xl bg-white hover:bg-[#f7f7f7] border border-[#dee1e6] text-[#0a0b0d] flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-              </button>
-              <div class="relative h-11 pl-3.5 pr-4 rounded-xl bg-white border border-[#dee1e6] hover:border-slate-300 flex items-center gap-2 text-sm font-semibold text-[#0a0b0d] transition focus-within:border-[#0052ff] focus-within:ring-2 focus-within:ring-[#0052ff]/15">
+        <!-- A. Header: one segment (date, navigation, Today, mode) -->
+        <header class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
+          <h2 class="sr-only">Daily Journal</h2>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]" aria-hidden="true">Daily Journal</p>
+              <!-- Date title: tap to open the calendar -->
+              <div class="relative mt-0.5 -ml-2 inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-lg hover:bg-[#f7f7f7] transition focus-within:ring-2 focus-within:ring-[#0052ff]/25">
+                <span id="journalFormattedDateShort" class="sm:hidden text-[17px] font-bold text-[#0a0b0d] tracking-tight whitespace-nowrap">–</span>
+                <span id="journalFormattedDate" class="hidden sm:inline text-xl font-bold text-[#0a0b0d] tracking-tight whitespace-nowrap">–</span>
                 <svg class="w-4 h-4 text-[#0052ff] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                <span id="journalFormattedDateShort" class="sm:hidden whitespace-nowrap">–</span>
-                <span id="journalFormattedDate" class="hidden sm:inline whitespace-nowrap">–</span>
                 <input type="date" id="journalDateInput" aria-label="Select journal date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
               </div>
-              <button type="button" id="btnJournalNextDay" aria-label="Next day" title="Next day" class="w-11 h-11 rounded-xl bg-white hover:bg-[#f7f7f7] border border-[#dee1e6] text-[#0a0b0d] flex items-center justify-center disabled:opacity-35 disabled:pointer-events-none transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" role="group" aria-label="Journal date navigation">
+              <button type="button" id="btnJournalToday" class="hidden h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">Today</button>
+              <button type="button" id="btnJournalPrevDay" aria-label="Previous day" title="Previous day" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <button type="button" id="btnJournalNextDay" aria-label="Next day" title="Next day" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center disabled:opacity-35 disabled:pointer-events-none transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
               </button>
-              <button type="button" id="btnJournalToday" class="hidden h-11 px-4 rounded-xl bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">Today</button>
             </div>
           </div>
 
-          <!-- Quick Journal / Deep Reflection (single segmented control) -->
-          <div class="inline-flex items-center bg-[#f7f7f7] p-1 rounded-xl border border-[#dee1e6]" role="group" aria-label="Journaling mode">
-            <button type="button" id="btnJournalModeQuick" aria-pressed="true" class="journal-seg-btn px-4 min-h-[36px] text-xs font-semibold rounded-lg bg-white text-[#0052ff]">Quick Journal</button>
-            <button type="button" id="btnJournalModeDeep" aria-pressed="false" class="journal-seg-btn px-4 min-h-[36px] text-xs font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d]">Deep Reflection</button>
+          <!-- Quick Journal / Deep Reflection -->
+          <div class="grid grid-cols-2 gap-1 p-1 bg-[#f7f7f7] rounded-xl border border-[#dee1e6]" role="group" aria-label="Journaling mode">
+            <button type="button" id="btnJournalModeQuick" aria-pressed="true" class="journal-seg-btn px-4 min-h-[40px] text-sm font-semibold rounded-lg bg-white text-[#0052ff]">Quick Journal</button>
+            <button type="button" id="btnJournalModeDeep" aria-pressed="false" class="journal-seg-btn px-4 min-h-[40px] text-sm font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d]">Deep Reflection</button>
           </div>
         </header>
 
@@ -787,11 +806,11 @@
         <!-- C. Journal Entry (Morning Intention / Evening Reflection) -->
         <div id="journalEntryCard" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 space-y-6 scroll-mt-4">
           <div role="tablist" aria-label="Journal session" class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#f7f7f7] border border-[#dee1e6]">
-            <button type="button" role="tab" id="tabJournalMorning" aria-selected="true" aria-controls="journalPanelMorning" class="journal-seg-btn inline-flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg text-sm font-medium text-[#5b616e] hover:text-[#0a0b0d]">
+            <button type="button" role="tab" id="tabJournalMorning" aria-selected="true" aria-controls="journalPanelMorning" class="journal-seg-btn inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[13px] sm:text-sm whitespace-nowrap font-medium text-[#5b616e] hover:text-[#0a0b0d]">
               <span>Morning Intention</span>
               <span id="morningContentDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" aria-hidden="true"></span>
             </button>
-            <button type="button" role="tab" id="tabJournalEvening" aria-selected="false" aria-controls="journalPanelEvening" class="journal-seg-btn inline-flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg text-sm font-medium text-[#5b616e] hover:text-[#0a0b0d]">
+            <button type="button" role="tab" id="tabJournalEvening" aria-selected="false" aria-controls="journalPanelEvening" class="journal-seg-btn inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[13px] sm:text-sm whitespace-nowrap font-medium text-[#5b616e] hover:text-[#0a0b0d]">
               <span>Evening Reflection</span>
               <span id="eveningContentDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" aria-hidden="true"></span>
             </button>
@@ -1219,42 +1238,31 @@
     </div>
   </footer>
 
-  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (< md) ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 pb-safe" aria-label="Navigasi Mobile">
-    <div class="grid grid-cols-5 items-center px-1 pt-1.5">
-      <button type="button" data-tab="dashboard" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#0052ff] bg-[#eef3ff] font-bold transition min-h-[52px]">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-        </svg>
-        <span class="text-[11px]">Dashboard</span>
+  <!-- ==================== MOBILE FLOATING NAVIGATION (< md) ==================== -->
+  <nav class="md:hidden fixed inset-x-0 bottom-0 z-40 px-5 pointer-events-none" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);" aria-label="Navigasi Mobile">
+    <div class="mobile-float-nav pointer-events-auto mx-auto max-w-sm flex items-center gap-0.5 rounded-full px-2 py-1.5">
+      <button type="button" data-tab="dashboard" aria-label="Dashboard" aria-current="page" class="mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full text-[#0052ff] transition-colors">
+        <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z" /></svg>
+        <span class="sr-only">Dashboard</span>
       </button>
-
-      <button type="button" data-tab="tracker" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-medium transition min-h-[52px]">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-        </svg>
-        <span class="text-[11px]">Tracker</span>
+      <button type="button" data-tab="tracker" aria-label="Tracker" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+        <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+        <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 2.25A2.25 2.25 0 0 0 6.75 4.5H6A2.25 2.25 0 0 0 3.75 6.75v12A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25v-12A2.25 2.25 0 0 0 18 4.5h-.75A2.25 2.25 0 0 0 15 2.25H9Zm0 1.5h6a.75.75 0 0 1 .75.75v.75a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 9 3.75Zm6.78 8.53a.75.75 0 1 0-1.06-1.06l-3.22 3.22-1.22-1.22a.75.75 0 1 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.06 0l3.75-3.75Z" clip-rule="evenodd" /></svg>
+        <span class="sr-only">Tracker</span>
       </button>
-
-      <button type="button" id="btnMobileQuickAdd" class="flex flex-col items-center justify-center py-1 px-1 rounded-xl text-slate-700 font-semibold transition min-h-[52px]">
-        <div class="w-8 h-8 rounded-full bg-[#0052ff] text-white flex items-center justify-center shadow-sm mb-0.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-        </div>
-        <span class="text-[10px] text-[#0052ff] font-bold">+ Habit</span>
+      <button type="button" id="btnMobileQuickAdd" aria-label="Tambah habit" title="Tambah habit" class="shrink-0 mx-1 w-11 h-11 rounded-full bg-[#0052ff] hover:bg-[#003ecc] active:scale-95 text-white flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" /></svg>
       </button>
-
-      <button type="button" data-tab="review" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-medium transition min-h-[52px]">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg><span class="text-[10px]">Journal</span>
+      <button type="button" data-tab="review" aria-label="Journal" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+        <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+        <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z" /></svg>
+        <span class="sr-only">Journal</span>
       </button>
-
-      <button type="button" data-tab="pengaturan" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-medium transition min-h-[52px]">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-        <span class="text-[11px]">Pengaturan</span>
+      <button type="button" data-tab="pengaturan" aria-label="Pengaturan" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+        <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd" /></svg>
+        <span class="sr-only">Pengaturan</span>
       </button>
     </div>
   </nav>
@@ -1492,7 +1500,7 @@
     </div>
   </div>
 
-  <div id="toastContainer" class="fixed bottom-20 left-3 right-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-28 left-3 right-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== LOGIKA APLIKASI & CLOUD FIRESTORE ==================== -->
   <script type="module">
@@ -3260,10 +3268,10 @@
     const SCALE_BTN_ON = `${SCALE_BTN_BASE} border-[#0052ff] bg-[#eef3ff] text-[#0052ff] font-semibold`;
     const SCALE_BTN_OFF = `${SCALE_BTN_BASE} border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]`;
 
-    const SEG_BTN_BASE = 'journal-seg-btn inline-flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg text-sm';
+    const SEG_BTN_BASE = 'journal-seg-btn inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[13px] sm:text-sm whitespace-nowrap';
     const SEG_BTN_ON = `${SEG_BTN_BASE} font-semibold bg-white text-[#0052ff]`;
     const SEG_BTN_OFF = `${SEG_BTN_BASE} font-medium text-[#5b616e] hover:text-[#0a0b0d]`;
-    const MODE_BTN_BASE = 'journal-seg-btn px-4 min-h-[36px] text-xs rounded-lg';
+    const MODE_BTN_BASE = 'journal-seg-btn px-4 min-h-[40px] text-sm rounded-lg';
     const MODE_BTN_ON = `${MODE_BTN_BASE} font-semibold bg-white text-[#0052ff]`;
     const MODE_BTN_OFF = `${MODE_BTN_BASE} font-medium text-[#5b616e] hover:text-[#0a0b0d]`;
 
@@ -3805,11 +3813,10 @@
 
       document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
         const isMatch = btn.dataset.tab === tabName;
-        if (isMatch) {
-          btn.className = 'mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#0052ff] bg-[#eef3ff] font-bold transition min-h-[52px]';
-        } else {
-          btn.className = 'mobile-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-500 font-medium transition min-h-[52px]';
-        }
+        btn.className = isMatch
+          ? 'mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full text-[#0052ff] transition-colors'
+          : 'mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors';
+        btn.setAttribute('aria-current', isMatch ? 'page' : 'false');
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
