@@ -322,6 +322,15 @@
     .mobile-nav-tab svg { transition: transform 0.12s ease; }
     .mobile-nav-tab:focus-visible, #btnMobileQuickAdd:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(0, 82, 255, 0.35); }
 
+    /* ---- Pop-up backdrop blur ---- */
+    [data-modal-backdrop] {
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      backdrop-filter: blur(8px) saturate(120%);
+      animation: backdropFade 0.2s ease-out;
+    }
+    @keyframes backdropFade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { [data-modal-backdrop] { animation: none; } }
+
     /* ---- Awan, riak lingkaran, dan awan tunggal di halaman login ---- */
     .login-rings { position: absolute; left: 50%; top: 50%; width: max(190vw, 1500px); aspect-ratio: 1 / 1; transform: translate(-50%, -50%); }
     .login-rings-svg { display: block; width: 100%; height: 100%; overflow: visible; }
