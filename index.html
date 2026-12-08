@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Habit Tracker & Progress Dashboard (2026–2027)</title>
+  <title>Pelacak Kebiasaan & Dasbor Progres (2026–2027)</title>
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -283,7 +283,7 @@
     .nav-tab > svg { transition: color 0.2s ease, transform 0.2s ease; }
     .nav-tab.active-tab > svg { color: #ffffff; }
 
-    /* ---- Daily Journal: writing areas, scale controls, segmented controls ---- */
+    /* ---- Jurnal Harian: writing areas, scale controls, segmented controls ---- */
     .daily-journal-input {
       min-height: 112px;
       line-height: 1.65;
@@ -309,11 +309,11 @@
 
     /* ---- Mobile floating navigation (line icon = default, filled icon = active) ---- */
     .mobile-float-nav {
-      background: rgba(255, 255, 255, 0.88);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      backdrop-filter: saturate(180%) blur(18px);
-      border: 1px solid rgba(222, 225, 230, 0.9);
-      box-shadow: 0 8px 28px rgba(10, 11, 13, 0.12);
+      background: rgba(255, 255, 255, 0.52);
+      -webkit-backdrop-filter: saturate(200%) blur(24px);
+      backdrop-filter: saturate(200%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 32px rgba(10, 11, 13, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
     .mobile-nav-tab .icon-fill { display: none; }
     .mobile-nav-tab.is-active .icon-fill { display: block; }
@@ -415,7 +415,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-xs min-[375px]:text-sm sm:text-lg font-semibold tracking-tight text-[#0052ff] leading-tight truncate">
-              Habit Tracker<span class="hidden lg:inline"> & Progress Dashboard</span>
+              <span class="sm:hidden">Kebiasaan</span><span class="hidden sm:inline">Pelacak Kebiasaan</span><span class="hidden lg:inline"> & Dasbor Progres</span>
             </h1>
             <p class="text-[10px] min-[375px]:text-[11px] sm:text-xs text-slate-500 truncate">
               Des 2026 – Des 2027
@@ -447,7 +447,7 @@
           <button id="btnOpenSyncModal" type="button" class="flex items-center gap-1 min-[375px]:gap-1.5 sm:gap-2 bg-[#0052ff] hover:bg-[#003ecc] text-white text-[11px] min-[375px]:text-xs sm:text-sm font-medium px-2 min-[375px]:px-2.5 sm:px-3.5 py-2 min-h-[38px] rounded-xl transition shadow-sm border border-transparent">
             <span id="syncStatusDot" class="w-2 h-2 min-[375px]:w-2.5 min-[375px]:h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
             <span id="syncStatusText" class="hidden sm:inline">Menghubungkan...</span>
-            <span id="syncStatusTextMobile" class="sm:hidden font-semibold">Sync</span>
+            <span id="syncStatusTextMobile" class="sm:hidden font-semibold">Sinkron</span>
           </button>
 
           <!-- Tombol Cepat Kode Sinkronisasi (Desktop & Tablet) -->
@@ -458,20 +458,20 @@
             <span id="headerSyncCodeLabel">habit-tw3o5evr-jblp0h2p</span>
           </button>
 
-          <!-- Tombol Export JSON (Desktop) -->
+          <!-- Tombol Ekspor JSON (Desktop) -->
           <button id="btnExportJson" type="button" title="Unduh cadangan data dalam format JSON" class="hidden items-center gap-1.5 bg-white hover:bg-[#eef0f3] text-[#0a0b0d] text-xs font-semibold px-3 py-2 min-h-[38px] rounded-xl border border-slate-300 transition">
             <svg class="w-4 h-4 text-[#0052ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
-            <span>Export JSON</span>
+            <span>Ekspor JSON</span>
           </button>
 
-          <!-- Tombol Import JSON (Desktop) -->
+          <!-- Tombol Impor JSON (Desktop) -->
           <button id="btnImportJson" type="button" title="Pulihkan data dari file JSON" class="hidden items-center gap-1.5 bg-white hover:bg-[#eef0f3] text-[#0a0b0d] text-xs font-semibold px-3 py-2 min-h-[38px] rounded-xl border border-slate-300 transition">
             <svg class="w-4 h-4 text-[#0052ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            <span>Import JSON</span>
+            <span>Impor JSON</span>
           </button>
           <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
 
@@ -493,21 +493,21 @@
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
         </svg>
-        <span>Dashboard</span>
+        <span>Dasbor</span>
       </button>
 
       <button type="button" data-tab="tracker" class="nav-tab flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full text-slate-600 hover:text-[#0a0b0d] hover:bg-slate-100/80 transition-all duration-200 whitespace-nowrap">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
         </svg>
-        <span>Habit Tracker</span>
+        <span>Pelacak Kebiasaan</span>
       </button>
 
       <button type="button" data-tab="review" class="nav-tab flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full text-slate-600 hover:text-[#0a0b0d] hover:bg-slate-100/80 transition-all duration-200 whitespace-nowrap">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
         </svg>
-        <span>Daily Journal</span>
+        <span>Jurnal Harian</span>
       </button>
 
       <button type="button" data-tab="pengaturan" class="nav-tab flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full text-slate-600 hover:text-[#0a0b0d] hover:bg-slate-100/80 transition-all duration-200 whitespace-nowrap">
@@ -532,7 +532,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="badge-pill badge-pill-dark" id="dashBadgePeriod">Desember 2026</span>
               <span class="text-xs text-slate-400" id="dashDaysInfo">31 Hari Kalender</span>
-              <span class="text-xs text-slate-500" aria-hidden="true">•</span>
+              <span class="hidden sm:inline text-xs text-slate-500" aria-hidden="true">•</span>
               <span class="text-xs font-semibold text-slate-200" id="dashTodayHabits"></span>
             </div>
             <h2 id="dashGreeting" class="mt-5 text-[34px] sm:text-[52px] leading-none tracking-[-0.025em] text-white">
@@ -541,7 +541,7 @@
             <div id="dashQuoteBox" class="dash-quote-box mt-5 max-w-xl"></div>
             <div class="mt-7">
               <button type="button" onclick="window.goToTodayChecklist()" class="px-7 min-h-[48px] text-base font-semibold rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white transition">
-                Checklist Harian
+                Daftar Centang Harian
               </button>
             </div>
           </div>
@@ -557,7 +557,7 @@
         <!-- KPI 1: Total Kebiasaan Aktif -->
         <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 hover:border-[#0052ff]/40 transition">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total Habit</span>
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Total Kebiasaan</span>
             <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-teal-50 text-[#0052ff] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
@@ -592,7 +592,7 @@
         <!-- KPI 3: Total Check-in Selesai -->
         <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 hover:border-[#0052ff]/40 transition">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Check-in</span>
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Centang</span>
             <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -618,7 +618,7 @@
           </div>
           <div class="mt-2 sm:mt-3">
             <p id="kpiBestHabitName" class="text-xs sm:text-base font-bold text-[#0a0b0d] line-clamp-1" title="Belum Ada Data">Belum Ada Data</p>
-            <p id="kpiBestHabitSub" class="mt-1 text-[11px] sm:text-xs font-medium text-emerald-700 truncate">Mulai centang habit</p>
+            <p id="kpiBestHabitSub" class="mt-1 text-[11px] sm:text-xs font-medium text-emerald-700 truncate">Mulai centang kebiasaan</p>
           </div>
         </div>
 
@@ -652,10 +652,10 @@
           </div>
         </div>
 
-        <!-- Grafik 2: Garis/Area Tren Konsistensi & Check-in Harian -->
+        <!-- Grafik 2: Garis/Area Tren Konsistensi & Centang Harian -->
         <div class="xl:col-span-6 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col">
           <div class="mb-3 sm:mb-4">
-            <h3 class="text-sm sm:text-base font-bold text-[#0a0b0d]">Tren Konsistensi & Check-in Harian</h3>
+            <h3 class="text-sm sm:text-base font-bold text-[#0a0b0d]">Tren Konsistensi & Centang Harian</h3>
             <p class="text-xs text-slate-500">Jumlah kebiasaan selesai per tanggal pada bulan terpilih</p>
           </div>
           <div class="relative w-full overflow-hidden" style="height: 320px;">
@@ -671,7 +671,7 @@
             <h3 class="text-sm sm:text-base font-bold text-[#0a0b0d]">Ringkasan Progres per Kebiasaan</h3>
             <p class="text-xs text-slate-500 hidden sm:block">Detail target, realisasi, sisa target, dan tingkat pencapaian masing-masing kebiasaan</p>
           </div>
-          <span id="dashHabitTableCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">10 Habit</span>
+          <span id="dashHabitTableCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0">10 Kebiasaan</span>
         </div>
 
         <!-- Tampilan Kartu Ringkas Khusus Mobile (< md) -->
@@ -691,7 +691,7 @@
                 <th class="py-3.5 px-4 text-center">Realisasi</th>
                 <th class="py-3.5 px-4 text-center">Sisa Target</th>
                 <th class="py-3.5 px-4 text-center">% Pencapaian</th>
-                <th class="py-3.5 px-4 min-w-[180px]">Visual Progress Bar</th>
+                <th class="py-3.5 px-4 min-w-[180px]">Bilah Progres Visual</th>
               </tr>
             </thead>
             <tbody id="dashHabitSummaryBody" class="divide-y divide-slate-100 text-sm">
@@ -705,13 +705,13 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
         <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-bold text-[#0a0b0d]">Perbandingan Multi-Bulan (2026–2027)</h3>
+            <h3 class="text-sm sm:text-base font-bold text-[#0a0b0d]">Perbandingan Antarbulan (2026–2027)</h3>
             <p class="text-xs text-slate-500">Ketuk baris bulan untuk berpindah periode aktif</p>
           </div>
           <span class="text-xs font-medium text-[#0052ff] bg-teal-50 px-2.5 py-1 rounded-full shrink-0">13 Bulan</span>
         </div>
 
-        <!-- Grafik Perbandingan Multi-Bulan -->
+        <!-- Grafik Perbandingan Antarbulan -->
         <div class="p-3.5 sm:p-5 border-b border-slate-100 bg-slate-50/40">
           <div class="relative w-full h-[200px] sm:h-[230px] overflow-hidden">
             <canvas id="multiMonthChart"></canvas>
@@ -739,179 +739,179 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: DAILY JOURNAL ==================== -->
+    <!-- ==================== TAB: JURNAL HARIAN ==================== -->
     <section id="tab-review" class="tab-panel hidden animate-fade-in">
       <div class="max-w-3xl mx-auto space-y-5 sm:space-y-6">
 
         <!-- A. Header: one segment (date, navigation, Today, mode) -->
         <header class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
-          <h2 class="sr-only">Daily Journal</h2>
+          <h2 class="sr-only">Jurnal Harian</h2>
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]" aria-hidden="true">Daily Journal</p>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#7c828a]" aria-hidden="true">Jurnal Harian</p>
               <!-- Date title: tap to open the calendar -->
               <div class="relative mt-0.5 -ml-2 inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-lg hover:bg-[#f7f7f7] transition focus-within:ring-2 focus-within:ring-[#0052ff]/25">
                 <span id="journalFormattedDateShort" class="sm:hidden text-[17px] font-bold text-[#0a0b0d] tracking-tight whitespace-nowrap">–</span>
                 <span id="journalFormattedDate" class="hidden sm:inline text-xl font-bold text-[#0a0b0d] tracking-tight whitespace-nowrap">–</span>
                 <svg class="w-4 h-4 text-[#0052ff] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                <input type="date" id="journalDateInput" aria-label="Select journal date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                <input type="date" id="journalDateInput" aria-label="Pilih tanggal jurnal" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
               </div>
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" role="group" aria-label="Journal date navigation">
-              <button type="button" id="btnJournalToday" class="hidden h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">Today</button>
-              <button type="button" id="btnJournalPrevDay" aria-label="Previous day" title="Previous day" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0" role="group" aria-label="Navigasi tanggal jurnal">
+              <button type="button" id="btnJournalToday" class="hidden h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-[#eef3ff] hover:bg-[#dce7ff] text-[#0052ff] text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">Hari Ini</button>
+              <button type="button" id="btnJournalPrevDay" aria-label="Hari sebelumnya" title="Hari sebelumnya" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
               </button>
-              <button type="button" id="btnJournalNextDay" aria-label="Next day" title="Next day" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center disabled:opacity-35 disabled:pointer-events-none transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
+              <button type="button" id="btnJournalNextDay" aria-label="Hari berikutnya" title="Hari berikutnya" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f7f7f7] hover:bg-[#eef0f3] text-[#0a0b0d] flex items-center justify-center disabled:opacity-35 disabled:pointer-events-none transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
               </button>
             </div>
           </div>
 
-          <!-- Quick Journal / Deep Reflection -->
-          <div class="grid grid-cols-2 gap-1 p-1 bg-[#f7f7f7] rounded-xl border border-[#dee1e6]" role="group" aria-label="Journaling mode">
-            <button type="button" id="btnJournalModeQuick" aria-pressed="true" class="journal-seg-btn px-4 min-h-[40px] text-sm font-semibold rounded-lg bg-white text-[#0052ff]">Quick Journal</button>
-            <button type="button" id="btnJournalModeDeep" aria-pressed="false" class="journal-seg-btn px-4 min-h-[40px] text-sm font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d]">Deep Reflection</button>
+          <!-- Jurnal Singkat / Refleksi Mendalam -->
+          <div class="grid grid-cols-2 gap-1 p-1 bg-[#f7f7f7] rounded-xl border border-[#dee1e6]" role="group" aria-label="Mode penulisan jurnal">
+            <button type="button" id="btnJournalModeQuick" aria-pressed="true" class="journal-seg-btn px-4 min-h-[40px] text-sm font-semibold rounded-lg bg-white text-[#0052ff]">Jurnal Singkat</button>
+            <button type="button" id="btnJournalModeDeep" aria-pressed="false" class="journal-seg-btn px-4 min-h-[40px] text-sm font-medium rounded-lg text-[#5b616e] hover:text-[#0a0b0d]">Refleksi Mendalam</button>
           </div>
         </header>
 
-        <!-- B. Daily Check-in (Mood + Energy, optional) -->
+        <!-- B. Kondisi Hari Ini (Mood + Energy, optional) -->
         <section aria-labelledby="checkinHeading" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80">
           <div class="flex items-baseline justify-between gap-2 mb-3.5">
-            <h3 id="checkinHeading" class="text-sm font-bold text-[#0a0b0d]">Daily Check-in</h3>
-            <span class="text-xs text-[#7c828a]">Optional</span>
+            <h3 id="checkinHeading" class="text-sm font-bold text-[#0a0b0d]">Kondisi Hari Ini</h3>
+            <span class="text-xs text-[#7c828a]">Opsional</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-0 sm:divide-x sm:divide-slate-100">
             <div class="sm:pr-6 space-y-2">
               <div class="flex items-center justify-between gap-2 min-h-[18px]">
-                <span id="moodScaleLabel" class="text-xs font-semibold text-[#5b616e]">Mood</span>
+                <span id="moodScaleLabel" class="text-xs font-semibold text-[#5b616e]">Suasana hati</span>
                 <span id="moodSelectedLabel" class="text-xs font-semibold text-[#0052ff]"></span>
               </div>
               <div id="journalMoodScale" role="radiogroup" aria-labelledby="moodScaleLabel" class="grid grid-cols-5 gap-1.5">
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="1" aria-label="Very Bad" title="Very Bad" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😞</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="2" aria-label="Bad" title="Bad" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😕</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="3" aria-label="Okay" title="Okay" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😐</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="4" aria-label="Good" title="Good" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">🙂</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="5" aria-label="Great" title="Great" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😄</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="1" aria-label="Sangat Buruk" title="Sangat Buruk" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😞</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="2" aria-label="Buruk" title="Buruk" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😕</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="3" aria-label="Biasa" title="Biasa" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😐</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="4" aria-label="Baik" title="Baik" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">🙂</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="mood" data-rating-value="5" aria-label="Sangat Baik" title="Sangat Baik" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-xl leading-none" aria-hidden="true">😄</span></button>
               </div>
             </div>
             <div class="sm:pl-6 space-y-2">
               <div class="flex items-center justify-between gap-2 min-h-[18px]">
-                <span id="energyScaleLabel" class="text-xs font-semibold text-[#5b616e]">Energy</span>
+                <span id="energyScaleLabel" class="text-xs font-semibold text-[#5b616e]">Energi</span>
                 <span id="energySelectedLabel" class="text-xs font-semibold text-[#0052ff]"></span>
               </div>
               <div id="journalEnergyScale" role="radiogroup" aria-labelledby="energyScaleLabel" class="grid grid-cols-5 gap-1.5">
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="1" aria-label="Level 1 — Very Low" title="Level 1 — Very Low" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">1</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="2" aria-label="Level 2 — Low" title="Level 2 — Low" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">2</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="3" aria-label="Level 3 — Moderate" title="Level 3 — Moderate" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">3</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="4" aria-label="Level 4 — High" title="Level 4 — High" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">4</span></button>
-                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="5" aria-label="Level 5 — Very High" title="Level 5 — Very High" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">5</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="1" aria-label="Tingkat 1 — Sangat Rendah" title="Tingkat 1 — Sangat Rendah" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">1</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="2" aria-label="Tingkat 2 — Rendah" title="Tingkat 2 — Rendah" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">2</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="3" aria-label="Tingkat 3 — Sedang" title="Tingkat 3 — Sedang" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">3</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="4" aria-label="Tingkat 4 — Tinggi" title="Tingkat 4 — Tinggi" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">4</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-rating-field="energy" data-rating-value="5" aria-label="Tingkat 5 — Sangat Tinggi" title="Tingkat 5 — Sangat Tinggi" class="journal-scale-btn flex items-center justify-center rounded-xl border border-[#dee1e6] bg-white text-[#5b616e] hover:border-slate-300 hover:bg-[#f7f7f7]"><span class="text-sm font-semibold cb-num leading-none" aria-hidden="true">5</span></button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- C. Journal Entry (Morning Intention / Evening Reflection) -->
+        <!-- C. Journal Entry (Niat Pagi / Refleksi Malam) -->
         <div id="journalEntryCard" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200/80 space-y-6 scroll-mt-4">
-          <div role="tablist" aria-label="Journal session" class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#f7f7f7] border border-[#dee1e6]">
+          <div role="tablist" aria-label="Sesi jurnal" class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#f7f7f7] border border-[#dee1e6]">
             <button type="button" role="tab" id="tabJournalMorning" aria-selected="true" aria-controls="journalPanelMorning" class="journal-seg-btn inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[13px] sm:text-sm whitespace-nowrap font-medium text-[#5b616e] hover:text-[#0a0b0d]">
-              <span>Morning Intention</span>
+              <span>Niat Pagi</span>
               <span id="morningContentDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" aria-hidden="true"></span>
             </button>
             <button type="button" role="tab" id="tabJournalEvening" aria-selected="false" aria-controls="journalPanelEvening" class="journal-seg-btn inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[13px] sm:text-sm whitespace-nowrap font-medium text-[#5b616e] hover:text-[#0a0b0d]">
-              <span>Evening Reflection</span>
+              <span>Refleksi Malam</span>
               <span id="eveningContentDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" aria-hidden="true"></span>
             </button>
           </div>
 
-          <!-- Morning Intention -->
+          <!-- Niat Pagi -->
           <div id="journalPanelMorning" role="tabpanel" aria-labelledby="tabJournalMorning" class="animate-fade-in space-y-6">
           <label class="block">
-            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">What's your main intention today?</span>
-            <span class="block text-sm text-[#7c828a] mt-0.5">What is the one thing that matters most today?</span>
-            <textarea data-journal-field="mattersMost" aria-label="What's your main intention today?" rows="4" placeholder="Write down your main priority..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">Apa niat utama Anda hari ini?</span>
+            <span class="block text-sm text-[#7c828a] mt-0.5">Apa satu hal yang paling penting hari ini?</span>
+            <textarea data-journal-field="mattersMost" aria-label="Apa niat utama Anda hari ini?" rows="4" placeholder="Tuliskan prioritas utama Anda..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
           </label>
 
           <label class="block">
-            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">What's one small step you can take?</span>
-            <span class="block text-sm text-[#7c828a] mt-0.5">What's one thing you can do to make progress?</span>
-            <textarea data-journal-field="smallStep" aria-label="What's one small step you can take?" rows="4" placeholder="Start with something small..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">Apa satu langkah kecil yang bisa Anda lakukan?</span>
+            <span class="block text-sm text-[#7c828a] mt-0.5">Apa satu hal yang bisa membuat Anda maju?</span>
+            <textarea data-journal-field="smallStep" aria-label="Apa satu langkah kecil yang bisa Anda lakukan?" rows="4" placeholder="Mulai dari hal kecil..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
           </label>
 
           <div>
             <button type="button" id="btnToggleMorningDeep" aria-expanded="false" aria-controls="morningDeepPanel" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0052ff] hover:text-[#003ecc] py-2 min-h-[44px] rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
               <svg class="w-4 h-4 transition-transform duration-200" data-chevron="morning" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-              <span id="morningDeepToggleLabel">More prompts</span>
-              <span class="text-xs font-medium text-[#7c828a]">(optional)</span>
-              <span id="morningDeepFilledDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" title="Contains notes" aria-label="Contains notes"></span>
+              <span id="morningDeepToggleLabel">Pertanyaan tambahan</span>
+              <span class="text-xs font-medium text-[#7c828a]">(opsional)</span>
+              <span id="morningDeepFilledDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" title="Berisi catatan" aria-label="Berisi catatan"></span>
             </button>
             <div id="morningDeepPanel" class="hidden animate-fade-in mt-2 pt-5 border-t border-slate-100 space-y-5">
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">What's holding you back?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">Name any worry, distraction, or obstacle.</span>
-              <textarea data-journal-field="holdingBack" aria-label="What's holding you back?" rows="3" placeholder="Something that might get in the way..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Apa yang menghambat Anda?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Sebutkan kekhawatiran, gangguan, atau hambatan.</span>
+              <textarea data-journal-field="holdingBack" aria-label="Apa yang menghambat Anda?" rows="3" placeholder="Sesuatu yang mungkin menghalangi..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
 
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">What do you want to avoid today?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">A habit, distraction, or situation to steer clear of.</span>
-              <textarea data-journal-field="avoid" aria-label="What do you want to avoid today?" rows="3" placeholder="Today, I want to avoid..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Apa yang ingin Anda hindari hari ini?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Kebiasaan, gangguan, atau situasi yang ingin dijauhi.</span>
+              <textarea data-journal-field="avoid" aria-label="Apa yang ingin Anda hindari hari ini?" rows="3" placeholder="Hari ini, saya ingin menghindari..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
 
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">What would make today a successful day?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">Describe what “good enough” looks like.</span>
-              <textarea data-journal-field="successToday" aria-label="What would make today a successful day?" rows="3" placeholder="Today will be a success if..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Apa yang membuat hari ini terasa berhasil?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Gambarkan seperti apa hari yang “cukup baik”.</span>
+              <textarea data-journal-field="successToday" aria-label="Apa yang membuat hari ini terasa berhasil?" rows="3" placeholder="Hari ini akan berhasil jika..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
 
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">How are you feeling right now?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">A few words about what's on your mind.</span>
-              <textarea data-journal-field="feelings" aria-label="How are you feeling right now?" rows="3" placeholder="Briefly describe what's on your mind..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Bagaimana perasaan Anda saat ini?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Beberapa kata tentang isi pikiran Anda.</span>
+              <textarea data-journal-field="feelings" aria-label="Bagaimana perasaan Anda saat ini?" rows="3" placeholder="Ceritakan singkat apa yang Anda pikirkan..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
             </div>
           </div>
           </div>
 
-          <!-- Evening Reflection -->
+          <!-- Refleksi Malam -->
           <div id="journalPanelEvening" role="tabpanel" aria-labelledby="tabJournalEvening" class="hidden animate-fade-in space-y-6">
           <label class="block">
-            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">What went well today?</span>
-            <span class="block text-sm text-[#7c828a] mt-0.5">Celebrate your progress, even the smallest ones.</span>
-            <textarea data-journal-field="wentWell" aria-label="What went well today?" rows="4" placeholder="What made you feel good today?" class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">Apa yang berjalan baik hari ini?</span>
+            <span class="block text-sm text-[#7c828a] mt-0.5">Rayakan kemajuan Anda, sekecil apa pun.</span>
+            <textarea data-journal-field="wentWell" aria-label="Apa yang berjalan baik hari ini?" rows="4" placeholder="Apa yang membuat Anda merasa senang hari ini?" class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
           </label>
 
           <label class="block">
-            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">What did you learn today?</span>
-            <span class="block text-sm text-[#7c828a] mt-0.5">Reflect on challenges, mistakes, or discoveries.</span>
-            <textarea data-journal-field="learned" aria-label="What did you learn today?" rows="4" placeholder="Something I learned today..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">Apa yang Anda pelajari hari ini?</span>
+            <span class="block text-sm text-[#7c828a] mt-0.5">Renungkan tantangan, kesalahan, atau penemuan.</span>
+            <textarea data-journal-field="learned" aria-label="Apa yang Anda pelajari hari ini?" rows="4" placeholder="Sesuatu yang saya pelajari hari ini..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
           </label>
 
           <label class="block">
-            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">What's one thing for tomorrow?</span>
-            <span class="block text-sm text-[#7c828a] mt-0.5">Give yourself a simple starting point.</span>
-            <textarea data-journal-field="nextStep" aria-label="What's one thing for tomorrow?" rows="4" placeholder="Tomorrow, I want to..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+            <span class="block text-base sm:text-lg font-semibold text-[#0a0b0d] tracking-tight">Apa satu hal untuk besok?</span>
+            <span class="block text-sm text-[#7c828a] mt-0.5">Berikan diri Anda titik awal yang sederhana.</span>
+            <textarea data-journal-field="nextStep" aria-label="Apa satu hal untuk besok?" rows="4" placeholder="Besok, saya ingin..." class="daily-journal-input mt-3 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3.5 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
           </label>
 
           <div>
             <button type="button" id="btnToggleEveningDeep" aria-expanded="false" aria-controls="eveningDeepPanel" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0052ff] hover:text-[#003ecc] py-2 min-h-[44px] rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
               <svg class="w-4 h-4 transition-transform duration-200" data-chevron="evening" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-              <span id="eveningDeepToggleLabel">More prompts</span>
-              <span class="text-xs font-medium text-[#7c828a]">(optional)</span>
-              <span id="eveningDeepFilledDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" title="Contains notes" aria-label="Contains notes"></span>
+              <span id="eveningDeepToggleLabel">Pertanyaan tambahan</span>
+              <span class="text-xs font-medium text-[#7c828a]">(opsional)</span>
+              <span id="eveningDeepFilledDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#0052ff]" title="Berisi catatan" aria-label="Berisi catatan"></span>
             </button>
             <div id="eveningDeepPanel" class="hidden animate-fade-in mt-2 pt-5 border-t border-slate-100 space-y-5">
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">What could you improve?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">What didn't go as planned, and how might you adjust?</span>
-              <textarea data-journal-field="improve" aria-label="What could you improve?" rows="3" placeholder="Reflect kindly, without self-judgment..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Apa yang bisa Anda perbaiki?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Apa yang tidak berjalan sesuai rencana, dan bagaimana menyesuaikannya?</span>
+              <textarea data-journal-field="improve" aria-label="Apa yang bisa Anda perbaiki?" rows="3" placeholder="Renungkan dengan lembut, tanpa menghakimi diri..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
 
               <label class="block">
-              <span class="block text-sm font-semibold text-[#0a0b0d]">What are you grateful for?</span>
-              <span class="block text-xs text-[#7c828a] mt-0.5">One thing you appreciate from today.</span>
-              <textarea data-journal-field="grateful" aria-label="What are you grateful for?" rows="3" placeholder="Something simple that made today worthwhile..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
+              <span class="block text-sm font-semibold text-[#0a0b0d]">Apa yang Anda syukuri?</span>
+              <span class="block text-xs text-[#7c828a] mt-0.5">Satu hal yang Anda hargai dari hari ini.</span>
+              <textarea data-journal-field="grateful" aria-label="Apa yang Anda syukuri?" rows="3" placeholder="Sesuatu yang sederhana yang membuat hari ini berarti..." class="daily-journal-input mt-2 w-full rounded-xl border border-[#dee1e6] bg-[#f7f7f7] hover:border-slate-300 focus:bg-white px-4 py-3 text-base text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15"></textarea>
             </label>
             </div>
           </div>
@@ -925,24 +925,24 @@
             </div>
             <button type="button" id="btnSubmitJournal" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold bg-[#0052ff] hover:bg-[#003ecc] text-white transition w-full sm:w-auto shrink-0 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/40 focus-visible:ring-offset-2">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-              <span id="btnSubmitJournalLabel">Save Journal</span>
+              <span id="btnSubmitJournalLabel">Simpan Jurnal</span>
             </button>
           </div>
         </div>
 
-        <!-- D. Journal History -->
+        <!-- D. Riwayat Jurnal -->
         <section aria-labelledby="journalHistoryHeading" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80">
           <div class="flex items-center justify-between gap-3 mb-3">
-            <h3 id="journalHistoryHeading" class="text-base font-bold text-[#0a0b0d]">Journal History</h3>
-            <button type="button" id="btnJournalViewAll" class="hidden text-xs font-semibold text-[#0052ff] hover:text-[#003ecc] min-h-[44px] -my-2 px-1 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">View All Journals</button>
+            <h3 id="journalHistoryHeading" class="text-base font-bold text-[#0a0b0d]">Riwayat Jurnal</h3>
+            <button type="button" id="btnJournalViewAll" class="hidden text-xs font-semibold text-[#0052ff] hover:text-[#003ecc] min-h-[44px] -my-2 px-1 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">Lihat Semua Jurnal</button>
           </div>
           <div id="journalHistoryFilters" class="hidden mb-3 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
             <label class="block">
-              <span class="sr-only">Search journals</span>
-              <input type="search" id="journalSearchInput" placeholder="Search journals..." autocomplete="off" class="w-full h-11 px-3.5 rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white text-base sm:text-sm text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15 transition" />
+              <span class="sr-only">Cari jurnal</span>
+              <input type="search" id="journalSearchInput" placeholder="Cari jurnal..." autocomplete="off" class="w-full h-11 px-3.5 rounded-xl border border-[#dee1e6] bg-[#f7f7f7] focus:bg-white text-base sm:text-sm text-[#0a0b0d] placeholder-[#7c828a] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15 transition" />
             </label>
             <label class="block">
-              <span class="sr-only">Filter by month</span>
+              <span class="sr-only">Filter per bulan</span>
               <select id="journalMonthFilter" class="w-full sm:w-48 h-11 px-3 rounded-xl border border-[#dee1e6] bg-white text-base sm:text-sm text-[#0a0b0d] focus:outline-none focus:border-[#0052ff] focus:ring-2 focus:ring-[#0052ff]/15 transition"></select>
             </label>
           </div>
@@ -959,7 +959,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-base sm:text-lg font-bold text-[#0a0b0d]" id="trackerHeadingMonth">Checklist — Desember 2026</h2>
+              <h2 class="text-base sm:text-lg font-bold text-[#0a0b0d]" id="trackerHeadingMonth">Daftar Centang — Desember 2026</h2>
               <span id="trackerDaysBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-teal-50 text-[#0052ff] border border-teal-200">31 Hari</span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">
@@ -999,7 +999,7 @@
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <!-- Tombol Cepat + Tambah Habit Baru -->
             <button id="btnQuickAddHabit" type="button" class="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[42px] text-xs sm:text-sm font-semibold rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white shadow-sm transition whitespace-nowrap">
-              <span>+ Habit Baru</span>
+              <span>+ Kebiasaan Baru</span>
             </button>
 
             <!-- Menu Opsi Tambahan -->
@@ -1016,14 +1016,14 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <span>Kelola Target & Urutan Habit</span>
+                  <span>Kelola Target & Urutan Kebiasaan</span>
                 </button>
                 <div class="my-1 border-t border-slate-100"></div>
                 <button type="button" id="menuResetMonthLogs" class="w-full px-4 py-2.5 text-left text-xs font-medium text-slate-500 hover:text-rose-700 hover:bg-rose-50/70 flex items-center gap-2.5 transition">
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
                   </svg>
-                  <span>Reset Checklist Bulan Ini...</span>
+                  <span>Atur Ulang Centang Bulan Ini...</span>
                 </button>
               </div>
             </div>
@@ -1110,21 +1110,21 @@
       <!-- Banner Panduan Singkat -->
       <div class="cu-dark-panel text-white rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">Pengaturan Master Kebiasaan & Kategori</h2>
+          <h2 class="text-base sm:text-lg font-bold">Pengaturan Kebiasaan & Kategori Utama</h2>
           <p class="text-xs sm:text-sm text-slate-300 mt-1">
-            Perubahan judul habit, kategori, target bulanan, atau penambahan habit baru otomatis diperbarui ke seluruh 13 bulan dan Dashboard.
+            Perubahan judul kebiasaan, kategori, target bulanan, atau penambahan kebiasaan baru otomatis diperbarui ke seluruh 13 bulan dan Dasbor.
           </p>
         </div>
         <button id="btnRestoreDefaultTemplates" type="button" class="px-4 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 transition self-start md:self-auto whitespace-nowrap">
-          Pulihkan 10 Template Awal
+          Pulihkan 10 Templat Awal
         </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        <!-- Kolom Kiri (8 kolom): Master Daftar Kebiasaan -->
+        <!-- Kolom Kiri (8 kolom): Daftar Kebiasaan Utama -->
         <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
           <div class="px-4 sm:px-5 py-4 border-b border-slate-100">
-            <h3 class="text-base font-bold text-[#0a0b0d]">Master Daftar Kebiasaan</h3>
+            <h3 class="text-base font-bold text-[#0a0b0d]">Daftar Kebiasaan Utama</h3>
             <p class="text-xs text-slate-500">Tambah kebiasaan baru, ubah judul, kategori, dan target, atau seret ikon titik-titik <span aria-hidden="true">⋮⋮</span> untuk mengatur urutan.</p>
           </div>
 
@@ -1164,7 +1164,7 @@
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <th class="py-3 px-3 w-24 text-center">Urutan</th>
-                  <th class="py-3 px-3 min-w-[220px]">Judul Kebiasaan (Klik untuk Edit)</th>
+                  <th class="py-3 px-3 min-w-[220px]">Judul Kebiasaan (Klik untuk Ubah)</th>
                   <th class="py-3 px-3 min-w-[165px]">Kategori</th>
                   <th class="py-3 px-3 w-28 text-center">Target / Bln</th>
                   <th class="py-3 px-3 w-28 text-center">Aksi</th>
@@ -1177,11 +1177,11 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan (4 kolom): Manajemen Master Kategori & Cadangan Data -->
+        <!-- Kolom Kanan (4 kolom): Manajemen Kategori Utama & Cadangan Data -->
         <div class="lg:col-span-4 space-y-5">
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
             <div class="px-4 sm:px-5 py-4 border-b border-slate-100">
-              <h3 class="text-base font-bold text-[#0a0b0d]">Master Kategori</h3>
+              <h3 class="text-base font-bold text-[#0a0b0d]">Kategori Utama</h3>
               <p class="text-xs text-slate-500">Tambah kategori baru agar tersedia di semua dropdown.</p>
             </div>
 
@@ -1212,10 +1212,10 @@
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="document.getElementById('btnExportJson').click()" class="px-3 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl bg-[#eef0f3] hover:bg-[#dee1e6] text-[#0a0b0d] transition">
-                Export JSON
+                Ekspor JSON
               </button>
               <button type="button" onclick="document.getElementById('btnImportJson').click()" class="px-3 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl bg-[#eef0f3] hover:bg-[#dee1e6] text-[#0a0b0d] transition">
-                Import JSON
+                Impor JSON
               </button>
             </div>
             <button type="button" onclick="document.getElementById('btnOpenSyncModal').click()" class="w-full px-3.5 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl bg-[#0052ff] hover:bg-[#003ecc] text-white transition">
@@ -1230,7 +1230,7 @@
               <p class="text-xs text-slate-500 mt-0.5">Kosongkan tanda centang khusus untuk periode <strong id="settingsMaintenanceMonthLabel" class="text-slate-700">Desember 2026</strong> apabila ingin mengulang dari awal.</p>
             </div>
             <button type="button" id="btnSettingsResetMonth" class="w-full px-3.5 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 transition">
-              Reset Progres Bulan Ini...
+              Atur Ulang Progres Bulan Ini...
             </button>
           </div>
         </div>
@@ -1242,7 +1242,7 @@
   <!-- ==================== FOOTER (DESKTOP) ==================== -->
   <footer class="hidden md:block bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 mt-8">
     <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
-      <p>Habit Tracker & Progress Dashboard • Periode Aktif: Desember 2026 – Desember 2027</p>
+      <p>Pelacak Kebiasaan & Dasbor Progres • Periode Aktif: Desember 2026 – Desember 2027</p>
       <p>Sinkronisasi Cloud Real-Time & Cadangan JSON Lintas PC, Laptop & Mobile</p>
     </div>
   </footer>
@@ -1250,25 +1250,25 @@
   <!-- ==================== MOBILE FLOATING NAVIGATION (< md) ==================== -->
   <nav class="md:hidden fixed inset-x-0 bottom-0 z-40 px-5 pointer-events-none" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);" aria-label="Navigasi Mobile">
     <div class="mobile-float-nav pointer-events-auto mx-auto max-w-sm flex items-center gap-0.5 rounded-full px-2 py-1.5">
-      <button type="button" data-tab="dashboard" aria-label="Dashboard" aria-current="page" class="mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full text-[#0052ff] transition-colors">
+      <button type="button" data-tab="dashboard" aria-label="Dasbor" aria-current="page" class="mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full bg-[#0052ff] text-white transition-colors">
         <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
         <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z" /></svg>
-        <span class="sr-only">Dashboard</span>
+        <span class="sr-only">Dasbor</span>
       </button>
-      <button type="button" data-tab="tracker" aria-label="Tracker" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+      <button type="button" data-tab="tracker" aria-label="Pelacak" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-600 transition-colors">
         <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
         <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9 2.25A2.25 2.25 0 0 0 6.75 4.5H6A2.25 2.25 0 0 0 3.75 6.75v12A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25v-12A2.25 2.25 0 0 0 18 4.5h-.75A2.25 2.25 0 0 0 15 2.25H9Zm0 1.5h6a.75.75 0 0 1 .75.75v.75a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 9 3.75Zm6.78 8.53a.75.75 0 1 0-1.06-1.06l-3.22 3.22-1.22-1.22a.75.75 0 1 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.06 0l3.75-3.75Z" clip-rule="evenodd" /></svg>
-        <span class="sr-only">Tracker</span>
+        <span class="sr-only">Pelacak</span>
       </button>
-      <button type="button" id="btnMobileQuickAdd" aria-label="Tambah habit" title="Tambah habit" class="shrink-0 mx-1 w-11 h-11 rounded-full bg-[#0052ff] hover:bg-[#003ecc] active:scale-95 text-white flex items-center justify-center transition">
+      <button type="button" id="btnMobileQuickAdd" aria-label="Tambah kebiasaan" title="Tambah kebiasaan" class="shrink-0 mx-1 w-11 h-11 rounded-full bg-[#0a0b0d] hover:bg-[#2a2d33] active:scale-95 text-white flex items-center justify-center transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" /></svg>
       </button>
-      <button type="button" data-tab="review" aria-label="Journal" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+      <button type="button" data-tab="review" aria-label="Jurnal" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-600 transition-colors">
         <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
         <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z" /></svg>
-        <span class="sr-only">Journal</span>
+        <span class="sr-only">Jurnal</span>
       </button>
-      <button type="button" data-tab="pengaturan" aria-label="Pengaturan" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors">
+      <button type="button" data-tab="pengaturan" aria-label="Pengaturan" aria-current="false" class="mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-600 transition-colors">
         <svg class="icon-line w-[26px] h-[26px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
         <svg class="icon-fill w-[26px] h-[26px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd" /></svg>
         <span class="sr-only">Pengaturan</span>
@@ -1331,7 +1331,7 @@
 
           <div class="flex items-center justify-between pt-1 text-xs">
             <span class="text-emerald-700 font-semibold">Ruang Aktif: <code id="activeRoomLabel" class="bg-emerald-100/80 px-1.5 py-0.5 rounded">habit-tw3o5evr-jblp0h2p</code></span>
-            <button type="button" id="btnResetDefaultRoom" class="text-slate-500 hover:text-[#0052ff] hover:underline font-medium">Reset ke Default</button>
+            <button type="button" id="btnResetDefaultRoom" class="text-slate-500 hover:text-[#0052ff] hover:underline font-medium">Kembalikan ke Bawaan</button>
           </div>
         </div>
 
@@ -1354,10 +1354,10 @@
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" onclick="document.getElementById('btnExportJson').click()" class="px-3.5 py-2.5 text-xs font-semibold rounded-xl bg-[#0052ff] text-white hover:bg-[#003ecc] transition text-center shadow-sm">
-              Export JSON
+              Ekspor JSON
             </button>
             <button type="button" onclick="document.getElementById('btnImportJson').click()" class="px-3.5 py-2.5 text-xs font-semibold rounded-xl bg-[#eef0f3] hover:bg-[#dee1e6] text-[#0a0b0d] transition text-center shadow-sm">
-              Import JSON
+              Impor JSON
             </button>
           </div>
         </div>
@@ -1365,7 +1365,7 @@
         <!-- Keluar dari ruang (tersedia juga di HP) -->
         <button type="button" id="btnLogoutFromModal" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
-          Keluar (Logout)
+          Keluar
         </button>
       </div>
     </div>
@@ -1400,7 +1400,7 @@
           </div>
         </div>
         <p class="text-[11px] text-slate-500">
-          Kebiasaan baru akan otomatis ditambahkan ke seluruh periode bulan (Des 2026 – Des 2027) dan Dashboard.
+          Kebiasaan baru akan otomatis ditambahkan ke seluruh periode bulan (Des 2026 – Des 2027) dan Dasbor.
         </p>
         <div class="grid grid-cols-2 sm:flex sm:justify-end gap-2 pt-2">
           <button type="button" onclick="window.closeModal('quickAddModal')" class="px-4 py-2.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
@@ -1464,11 +1464,11 @@
       <div class="w-10 h-10 rounded-full bg-[#0052ff] flex items-center justify-center shrink-0">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
       </div>
-      <span class="text-[18px] font-semibold tracking-tight text-[#0052ff]">Habit Tracker</span>
+      <span class="text-[18px] font-semibold tracking-tight text-[#0052ff]">Pelacak Kebiasaan</span>
     </div>
 
     <div class="relative z-10 min-h-full flex flex-col items-center justify-center px-4 pt-24 pb-24">
-      <span class="badge-pill mb-5">Habit Tracker · 2026–2027</span>
+      <span class="badge-pill mb-5">Pelacak Kebiasaan · 2026–2027</span>
       <h2 id="loginGateTitle" class="text-[40px] sm:text-[52px] leading-none tracking-[-0.025em] text-[#0a0b0d] text-center">Masuk ke akun Anda</h2>
       <p class="mt-4 mb-8 text-base sm:text-lg text-[#5b616e] text-center">Lanjutkan perjalanan kebiasaan Anda hari ini.</p>
 
@@ -1482,14 +1482,14 @@
         <!-- Form login -->
         <form id="loginGateForm" class="hidden p-6 sm:p-7 space-y-4" autocomplete="on" novalidate>
           <div>
-            <label for="loginGateUsername" class="block text-xs font-semibold text-slate-600 mb-1.5">Username</label>
+            <label for="loginGateUsername" class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Pengguna</label>
             <input id="loginGateUsername" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" class="w-full h-12 px-4 text-base rounded-xl border border-slate-200 bg-white placeholder-slate-400 focus:border-[#0052ff] focus:ring-1 focus:ring-[#0052ff] focus:outline-none transition" />
           </div>
           <div>
-            <label for="loginGatePassword" class="block text-xs font-semibold text-slate-600 mb-1.5">Password</label>
+            <label for="loginGatePassword" class="block text-xs font-semibold text-slate-600 mb-1.5">Kata Sandi</label>
             <div class="relative">
               <input id="loginGatePassword" name="password" type="password" autocomplete="current-password" class="w-full h-12 pl-4 pr-12 text-base rounded-xl border border-slate-200 bg-white placeholder-slate-400 focus:border-[#0052ff] focus:ring-1 focus:ring-[#0052ff] focus:outline-none transition" />
-              <button type="button" id="btnToggleLoginPassword" aria-label="Tampilkan password" aria-pressed="false" class="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-slate-400 hover:text-slate-700 focus:outline-none focus-visible:text-[#0052ff]">
+              <button type="button" id="btnToggleLoginPassword" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-slate-400 hover:text-slate-700 focus:outline-none focus-visible:text-[#0052ff]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.04 12.32a1 1 0 010-.64C3.42 7.51 7.36 4.5 12 4.5c4.64 0 8.57 3.01 9.96 7.18.07.21.07.43 0 .64C20.58 16.49 16.64 19.5 12 19.5c-4.64 0-8.57-3.01-9.96-7.18z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               </button>
             </div>
@@ -1883,7 +1883,7 @@
       } else if (status === 'saving') {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping shrink-0';
         text.textContent = 'Menyimpan...';
-        if (textMobile) textMobile.textContent = 'Sync...';
+        if (textMobile) textMobile.textContent = 'Sinkron...';
       } else if (status === 'fallback') {
         isCloudConnected = false;
         btnSync.className = 'flex items-center gap-1.5 sm:gap-2 bg-[#fff8e5] hover:bg-[#ffefbf] text-[#6e4f00] text-xs sm:text-sm font-semibold px-2.5 sm:px-3.5 py-2 min-h-[38px] rounded-xl transition shadow-sm border border-[#ffe08a]';
@@ -2404,7 +2404,7 @@
         const todayDayNum = String(parseInt(td, 10));
         const todayTotal = state.habits.length;
         const todayDone = state.habits.filter(h => state.logs?.[todayMonthId]?.[h.id]?.[todayDayNum]).length;
-        todayHabitsEl.textContent = `Hari ini: ${todayDone}/${todayTotal} habit`;
+        todayHabitsEl.textContent = `Hari ini: ${todayDone}/${todayTotal} kebiasaan`;
       }
 
       const uniqueCats = new Set(state.habits.map(h => h.category)).size;
@@ -2425,7 +2425,7 @@
       } else {
         document.getElementById('kpiBestHabitName').textContent = 'Belum Ada Data';
         document.getElementById('kpiBestHabitName').title = 'Belum Ada Data';
-        document.getElementById('kpiBestHabitSub').textContent = 'Mulai centang habit';
+        document.getElementById('kpiBestHabitSub').textContent = 'Mulai centang kebiasaan';
       }
 
       if (bestDay) {
@@ -2437,7 +2437,7 @@
       }
 
       // Ringkasan Progres per Kebiasaan (Mobile Cards + Desktop Table)
-      document.getElementById('dashHabitTableCount').textContent = `${activeHabitsCount} Habit`;
+      document.getElementById('dashHabitTableCount').textContent = `${activeHabitsCount} Kebiasaan`;
       const tbody = document.getElementById('dashHabitSummaryBody');
       const mobileCards = document.getElementById('dashHabitMobileCards');
 
@@ -2451,7 +2451,7 @@
         `;
         mobileCards.innerHTML = `
           <div class="p-6 text-center text-xs text-slate-500">
-            Belum ada kebiasaan terdaftar. Ketuk tombol <strong>+ Habit</strong> di bawah untuk menambahkan.
+            Belum ada kebiasaan terdaftar. Ketuk tombol <strong>+ Kebiasaan</strong> di bawah untuk menambahkan.
           </div>
         `;
       } else {
@@ -2616,7 +2616,7 @@
         });
       }
 
-      // 2. Grafik Garis / Area: Tren Konsistensi & Check-in Harian
+      // 2. Grafik Garis / Area: Tren Konsistensi & Centang Harian
       const trendCanvas = document.getElementById('dailyTrendChart');
       if (trendCanvas) {
         const ctxTrend = trendCanvas.getContext('2d');
@@ -2833,7 +2833,7 @@
       if (filteredHabits.length === 0) {
         listContainer.innerHTML = `
           <div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200/80">
-            Tidak ada kebiasaan pada kategori ini. Ketuk <strong>+ Habit Baru</strong> atau ubah filter kategori.
+            Tidak ada kebiasaan pada kategori ini. Ketuk <strong>+ Kebiasaan Baru</strong> atau ubah filter kategori.
           </div>
         `;
         return;
@@ -2904,7 +2904,7 @@
       const prevScrollLeft = matrixScrollEl ? matrixScrollEl.scrollLeft : 0;
       const prevScrollTop = matrixScrollEl ? matrixScrollEl.scrollTop : 0;
 
-      document.getElementById('trackerHeadingMonth').textContent = `Checklist — ${monthCfg.fullName}`;
+      document.getElementById('trackerHeadingMonth').textContent = `Daftar Centang — ${monthCfg.fullName}`;
       document.getElementById('trackerDaysBadge').textContent = `${daysInMonth} Hari`;
 
       const filteredHabits = state.categoryFilter === 'ALL'
@@ -2951,7 +2951,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="${daysInMonth + 7}" class="py-10 text-center text-sm text-slate-500">
-              Tidak ada kebiasaan pada filter kategori ini. Klik <strong>+ Habit Baru</strong> atau ubah filter kategori.
+              Tidak ada kebiasaan pada filter kategori ini. Klik <strong>+ Kebiasaan Baru</strong> atau ubah filter kategori.
             </td>
           </tr>
         `;
@@ -3252,25 +3252,25 @@
     const JOURNAL_HISTORY_RECENT_LIMIT = 5;
     const STORAGE_KEY_JOURNAL_MODE = 'habit_tracker_journal_mode_v1';
 
-    // Quick Journal is the default. Optional prompts stay collapsed unless Deep Reflection is chosen.
+    // Jurnal Singkat is the default. Optional prompts stay collapsed unless Refleksi Mendalam is chosen.
     let journalMode = safeStorageGet(STORAGE_KEY_JOURNAL_MODE) === 'deep' ? 'deep' : 'quick';
     let morningDeepOpen = journalMode === 'deep';
     let eveningDeepOpen = journalMode === 'deep';
 
     const MOOD_SCALE_LABELS = {
-      1: { emoji: '😞', short: 'Very Bad', desc: 'Very low mood' },
-      2: { emoji: '😕', short: 'Bad', desc: 'Low mood' },
-      3: { emoji: '😐', short: 'Okay', desc: 'Neutral mood' },
-      4: { emoji: '🙂', short: 'Good', desc: 'Positive mood' },
-      5: { emoji: '😄', short: 'Great', desc: 'Very positive mood' }
+      1: { emoji: '😞', short: 'Sangat Buruk', desc: 'Suasana hati sangat rendah' },
+      2: { emoji: '😕', short: 'Buruk', desc: 'Suasana hati rendah' },
+      3: { emoji: '😐', short: 'Biasa', desc: 'Suasana hati netral' },
+      4: { emoji: '🙂', short: 'Baik', desc: 'Suasana hati positif' },
+      5: { emoji: '😄', short: 'Sangat Baik', desc: 'Suasana hati sangat positif' }
     };
 
     const ENERGY_SCALE_LABELS = {
-      1: { short: 'Very Low' },
-      2: { short: 'Low' },
-      3: { short: 'Moderate' },
-      4: { short: 'High' },
-      5: { short: 'Very High' }
+      1: { short: 'Sangat Rendah' },
+      2: { short: 'Rendah' },
+      3: { short: 'Sedang' },
+      4: { short: 'Tinggi' },
+      5: { short: 'Sangat Tinggi' }
     };
 
     const SCALE_BTN_BASE = 'journal-scale-btn flex items-center justify-center rounded-xl border';
@@ -3381,7 +3381,7 @@
       if (labelEl) {
         const info = isMood ? MOOD_SCALE_LABELS[numVal] : ENERGY_SCALE_LABELS[numVal];
         if (numVal > 0 && info) {
-          labelEl.textContent = isMood ? info.short : `Level ${numVal} — ${info.short}`;
+          labelEl.textContent = isMood ? info.short : `Tingkat ${numVal} — ${info.short}`;
         } else {
           labelEl.textContent = '';
         }
@@ -3457,7 +3457,7 @@
         const dot = document.getElementById(`${key}DeepFilledDot`);
         panel.classList.toggle('hidden', !open);
         btn.setAttribute('aria-expanded', String(open));
-        if (label) label.textContent = open ? 'Hide extra prompts' : 'More prompts';
+        if (label) label.textContent = open ? 'Sembunyikan pertanyaan tambahan' : 'Pertanyaan tambahan';
         if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
         if (dot) dot.classList.toggle('hidden', open || !journalHasContent(entry, fields));
       });
@@ -3495,40 +3495,40 @@
       let text = '';
       let dotClass = '';
       if (journalSyncState === 'saving') {
-        text = 'Saving…';
+        text = 'Menyimpan…';
         dotClass = 'bg-[#f4b000] animate-pulse';
       } else if (journalSyncState === 'syncing') {
-        text = 'Syncing…';
+        text = 'Menyinkronkan…';
         dotClass = 'bg-[#0052ff] animate-pulse';
       } else if (status === 'empty') {
         text = '';
       } else if (isOffline) {
-        text = 'Saved on this device';
+        text = 'Tersimpan di perangkat ini';
         dotClass = 'bg-[#f4b000]';
       } else {
-        text = status === 'draft' ? 'Draft saved' : 'Saved';
+        text = status === 'draft' ? 'Draf tersimpan' : 'Tersimpan';
         dotClass = 'bg-[#05b169]';
       }
       saveEl.textContent = text;
-      saveEl.title = entry._editedAt ? `Last saved ${formatJournalSubmitTime(entry._editedAt)}` : '';
+      saveEl.title = entry._editedAt ? `Terakhir disimpan ${formatJournalSubmitTime(entry._editedAt)}` : '';
       if (saveDot) {
         saveDot.className = text ? `w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}` : 'hidden';
       }
 
       btn.title = '';
       if (status === 'submitted') {
-        label.textContent = 'Journal Saved';
+        label.textContent = 'Jurnal Tersimpan';
         btn.disabled = true;
       } else if (status === 'modified') {
-        label.textContent = 'Update Journal';
+        label.textContent = 'Perbarui Jurnal';
         btn.disabled = false;
       } else if (status === 'draft') {
-        label.textContent = 'Save Journal';
+        label.textContent = 'Simpan Jurnal';
         btn.disabled = false;
       } else {
-        label.textContent = 'Save Journal';
+        label.textContent = 'Simpan Jurnal';
         btn.disabled = true;
-        btn.title = 'Write one answer or pick a mood or energy level to save';
+        btn.title = 'Tulis satu jawaban atau pilih suasana hati atau energi untuk menyimpan';
       }
     }
 
@@ -3550,7 +3550,7 @@
       // Header
       dateInput.max = todayKey;
       dateInput.value = selectedJournalDate;
-      dateInput.setAttribute('aria-label', `Select journal date. Selected: ${formatJournalDateFull(selectedJournalDate)}`);
+      dateInput.setAttribute('aria-label', `Pilih tanggal jurnal. Dipilih: ${formatJournalDateFull(selectedJournalDate)}`);
       const btnNext = document.getElementById('btnJournalNextDay');
       if (btnNext) btnNext.disabled = selectedJournalDate >= todayKey;
       const btnToday = document.getElementById('btnJournalToday');
@@ -3586,7 +3586,7 @@
       const texts = JOURNAL_TITLE_ORDER
         .map(f => String(fields[f] ?? '').replace(/\s+/g, ' ').trim())
         .filter(Boolean);
-      if (!texts.length) return { title: 'Mood & energy check-in', excerpt: '' };
+      if (!texts.length) return { title: 'Catatan suasana hati & energi', excerpt: '' };
 
       const first = texts[0];
       let title = first;
@@ -3618,7 +3618,7 @@
       const monthSel = document.getElementById('journalMonthFilter');
 
       if (viewAllBtn) {
-        viewAllBtn.textContent = journalHistoryViewAll ? 'Show Recent' : 'View All Journals';
+        viewAllBtn.textContent = journalHistoryViewAll ? 'Tampilkan Terbaru' : 'Lihat Semua Jurnal';
         viewAllBtn.classList.toggle('hidden', !journalHistoryViewAll && all.length <= JOURNAL_HISTORY_RECENT_LIMIT);
         viewAllBtn.setAttribute('aria-expanded', String(journalHistoryViewAll));
       }
@@ -3631,7 +3631,7 @@
           if (!months.includes(m)) months.push(m);
         });
         if (journalMonthFilter !== 'all' && !months.includes(journalMonthFilter)) journalMonthFilter = 'all';
-        monthSel.innerHTML = '<option value="all">All dates</option>' + months.map(m => {
+        monthSel.innerHTML = '<option value="all">Semua tanggal</option>' + months.map(m => {
           const [y, mo] = m.split('-');
           return `<option value="${m}">${JOURNAL_MONTHS_ID[parseInt(mo, 10) - 1]} ${y}</option>`;
         }).join('');
@@ -3653,11 +3653,11 @@
       }
 
       if (!all.length) {
-        listEl.innerHTML = '<div class="rounded-xl border border-dashed border-[#dee1e6] p-6 text-center"><p class="text-sm font-semibold text-[#0a0b0d]">No journal entries yet</p><p class="text-xs text-[#7c828a] mt-1">Your entries will appear here once you start writing.</p></div>';
+        listEl.innerHTML = '<div class="rounded-xl border border-dashed border-[#dee1e6] p-6 text-center"><p class="text-sm font-semibold text-[#0a0b0d]">Belum ada entri jurnal</p><p class="text-xs text-[#7c828a] mt-1">Entri Anda akan muncul di sini setelah Anda mulai menulis.</p></div>';
         return;
       }
       if (!rows.length) {
-        listEl.innerHTML = '<div class="rounded-xl border border-dashed border-[#dee1e6] p-6 text-center"><p class="text-sm font-semibold text-[#0a0b0d]">No journals match</p><p class="text-xs text-[#7c828a] mt-1">Try a different search or date.</p></div>';
+        listEl.innerHTML = '<div class="rounded-xl border border-dashed border-[#dee1e6] p-6 text-center"><p class="text-sm font-semibold text-[#0a0b0d]">Tidak ada jurnal yang cocok</p><p class="text-xs text-[#7c828a] mt-1">Coba kata kunci atau tanggal lain.</p></div>';
         return;
       }
 
@@ -3672,13 +3672,13 @@
         const mNum = Number(fields.mood) || 0;
         const eNum = Number(fields.energy) || 0;
         const meta = [
-          mNum && MOOD_SCALE_LABELS[mNum] ? `Mood: ${MOOD_SCALE_LABELS[mNum].short}` : '',
-          eNum ? `Energy: ${eNum}/5` : ''
+          mNum && MOOD_SCALE_LABELS[mNum] ? `Suasana hati: ${MOOD_SCALE_LABELS[mNum].short}` : '',
+          eNum ? `Energi: ${eNum}/5` : ''
         ].filter(Boolean).join(' · ');
         const draftPill = isDraft
-          ? '<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fff8e5] text-[#8f6600]">Draft</span>'
+          ? '<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#fff8e5] text-[#8f6600]">Draf</span>'
           : '';
-        return `<button type="button" data-open-journal="${escapeHtml(key)}" aria-label="Open journal for ${escapeHtml(formatJournalDateFull(key))}" class="w-full text-left flex gap-3.5 sm:gap-4 p-3 rounded-xl transition ${selected ? 'bg-[#eef3ff]/70' : 'hover:bg-[#f7f7f7]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
+        return `<button type="button" data-open-journal="${escapeHtml(key)}" aria-label="Buka jurnal tanggal ${escapeHtml(formatJournalDateFull(key))}" class="w-full text-left flex gap-3.5 sm:gap-4 p-3 rounded-xl transition ${selected ? 'bg-[#eef3ff]/70' : 'hover:bg-[#f7f7f7]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052ff]/30">
           <div class="w-12 shrink-0 text-center pt-0.5">
             <p class="text-xl font-bold leading-none text-[#0a0b0d] cb-num">${dayNum}</p>
             <p class="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[#5b616e]">${escapeHtml(weekday)}</p>
@@ -3692,7 +3692,7 @@
             ${excerpt ? `<p class="mt-0.5 text-sm text-[#5b616e] line-clamp-2">${escapeHtml(excerpt)}</p>` : ''}
             <div class="mt-1.5 flex items-center justify-between gap-3">
               <p class="text-xs text-[#7c828a] truncate">${escapeHtml(meta)}</p>
-              <span class="text-xs font-semibold text-[#0052ff] shrink-0">${selected ? 'Currently open' : 'Open Journal →'}</span>
+              <span class="text-xs font-semibold text-[#0052ff] shrink-0">${selected ? 'Sedang dibuka' : 'Buka Jurnal →'}</span>
             </div>
           </div>
         </button>`;
@@ -3786,7 +3786,7 @@
       if (!selectedJournalDate) return;
       const entry = state.dailyJournals && state.dailyJournals[selectedJournalDate];
       if (getJournalStatus(entry) === 'empty') {
-        showToast('Write one answer or pick a mood or energy level to save.', 'error');
+        showToast('Tulis satu jawaban atau pilih suasana hati atau energi untuk menyimpan.', 'error');
         return;
       }
       clearTimeout(journalSaveTimer);
@@ -3799,7 +3799,7 @@
       const ok = await persistStateToCloud(true);
       journalSyncState = ok ? 'synced' : 'offline';
       renderDailyJournal();
-      showToast(ok ? 'Journal saved & synced ✓' : 'Journal saved on this device');
+      showToast(ok ? 'Jurnal tersimpan & tersinkronisasi ✓' : 'Jurnal tersimpan di perangkat ini');
     }
 
     /* ==========================================================================
@@ -3823,8 +3823,8 @@
       document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
         const isMatch = btn.dataset.tab === tabName;
         btn.className = isMatch
-          ? 'mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full text-[#0052ff] transition-colors'
-          : 'mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-500 transition-colors';
+          ? 'mobile-nav-tab is-active flex-1 h-12 flex items-center justify-center rounded-full bg-[#0052ff] text-white transition-colors'
+          : 'mobile-nav-tab flex-1 h-12 flex items-center justify-center rounded-full text-slate-600 transition-colors';
         btn.setAttribute('aria-current', isMatch ? 'page' : 'false');
       });
 
@@ -4177,7 +4177,7 @@
 
       openConfirmModal(
         'Hapus Kebiasaan?',
-        `Kebiasaan "${habit.title}" akan dihapus dari seluruh periode bulan dan Dashboard. Lanjutkan?`,
+        `Kebiasaan "${habit.title}" akan dihapus dari seluruh periode bulan dan Dasbor. Lanjutkan?`,
         () => {
           state.habits = state.habits.filter(h => h.id !== habitId);
           Object.keys(state.logs).forEach(mKey => {
@@ -4282,7 +4282,7 @@
           return;
         }
         if (e.target.value > getTodayDateKey()) {
-          showToast('Future dates are disabled for Daily Journal.', 'info');
+          showToast('Tanggal mendatang dinonaktifkan untuk Jurnal Harian.', 'info');
         }
         goToJournalDate(e.target.value);
       });
@@ -4551,13 +4551,13 @@
         closeTrackerMoreMenu();
         const mCfg = getMonthConfig(state.selectedMonth);
         openConfirmModal(
-          `Reset Checklist ${mCfg.fullName}?`,
+          `Atur Ulang Centang ${mCfg.fullName}?`,
           `Seluruh tanda centang pada bulan ${mCfg.fullName} akan dihapus permanen. Tindakan ini tidak memengaruhi bulan lain.`,
           () => {
             delete state.logs[state.selectedMonth];
             renderAll();
             persistStateToCloud(true);
-            showToast(`Checklist ${mCfg.fullName} berhasil di-reset.`);
+            showToast(`Centang ${mCfg.fullName} berhasil diatur ulang.`);
           },
           { requireText: 'RESET' }
         );
@@ -4568,14 +4568,14 @@
 
       document.getElementById('btnRestoreDefaultTemplates').addEventListener('click', () => {
         openConfirmModal(
-          'Pulihkan 10 Template Awal?',
+          'Pulihkan 10 Templat Awal?',
           'Daftar kebiasaan akan dikembalikan ke 10 template standar awal. Riwayat centang untuk kebiasaan bawaan tetap dipertahankan.',
           () => {
             state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
             state.habits = JSON.parse(JSON.stringify(DEFAULT_HABITS));
             renderAll();
             persistStateToCloud(true);
-            showToast('10 template kebiasaan awal berhasil dipulihkan.');
+            showToast('10 templat kebiasaan awal berhasil dipulihkan.');
           }
         );
       });
@@ -4623,7 +4623,7 @@
         const show = input.type === 'password';
         input.type = show ? 'text' : 'password';
         e.currentTarget.setAttribute('aria-pressed', String(show));
-        e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan kata sandi');
       });
       document.getElementById('btnLoginRetry').addEventListener('click', () => window.location.reload());
       initHabitSorting();
@@ -4632,7 +4632,7 @@
 
       document.getElementById('btnHeaderCopySyncCode').addEventListener('click', async () => {
         await copyTextToClipboard(syncRoomCode);
-        showToast(`Kode Sync "${syncRoomCode}" disalin! Gunakan kode ini di semua perangkat Anda.`);
+        showToast(`Kode Sinkron "${syncRoomCode}" disalin! Gunakan kode ini di semua perangkat Anda.`);
         openModal('syncModal');
       });
 
